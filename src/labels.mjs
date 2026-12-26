@@ -2,6 +2,7 @@ export const labels={
   home:['Tarifa','Tariff'],info:['Mais informações','More information'],
   changes:['Novidades','What’s new'],history:['Histórico completo (em inglês)','Full changelog'],
   brand:['É Vazio?','WattNow'],
+  update9:['A barra mostra as mudanças de período e o cartão indica quando termina o próximo vazio.','The chart marks tariff changes and the card shows when the next off-peak window ends.'],
   update8:['Compatibilidade alargada com navegadores antigos.','Added a simpler view for older browsers.'],
   update7:['A aplicação chama-se WattNow em inglês e É Vazio? em português.','The app is called WattNow in English and É Vazio? in Portuguese.'],
   update6:['Os períodos usam as cores dos semáforos, com texto branco sobre verde e vermelho e preto sobre amarelo.','Tariff periods now use traffic-light colours with white text on green and red, and black text on yellow.'],

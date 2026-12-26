@@ -15,3 +15,5 @@ The More information tab now holds schedule references and recent changes (U4).
 ## 26 December 2026 — S4
 
 Both browser paths passed Chromium checks. EdgeHTML 14 device validation is outstanding.
+
+F5 and U6 implemented. The chart and list share the same forecast boundaries. See [selector regression checks](../TESTING.md).

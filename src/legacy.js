@@ -90,7 +90,7 @@
         if (!first)
             throw Error('No current schedule');
         var spans = [{ start: now, band: first }];
-        var nextOff;
+        var nextOff, nextOffEnd;
         var horizon = now + 24 * 3600000;
         for (var at = (Math.floor(now / step) + 1) * step; at <= now + 96 * 3600000; at += step) {
             var band = period(data, opts, at);
@@ -99,14 +99,16 @@
                 spans[spans.length - 1].changed = !!band;
                 if (!band)
                     break;
+                if (nextOff && !nextOffEnd)
+                    nextOffEnd = at;
                 if (band === 'vazio' && !nextOff)
                     nextOff = at;
                 spans.push({ start: at, band: band });
             }
-            if (at >= horizon && nextOff)
+            if (at >= horizon && nextOffEnd)
                 break;
         }
-        return { spans: spans.filter(function (s) { return s.start < horizon; }), nextOff: nextOff };
+        return { spans: spans.filter(function (s) { return s.start < horizon; }), nextOff: nextOff, nextOffEnd: nextOffEnd };
     }
     var values = function (obj) { return Object.keys(obj).map(function (k) { return obj[k]; }); };
     function validate(data) {
@@ -140,6 +142,7 @@
         home: ['Tarifa', 'Tariff'], info: ['Mais informações', 'More information'],
         changes: ['Novidades', 'What’s new'], history: ['Histórico completo (em inglês)', 'Full changelog'],
         brand: ['É Vazio?', 'WattNow'],
+        update9: ['A barra mostra as mudanças de período e o cartão indica quando termina o próximo vazio.', 'The chart marks tariff changes and the card shows when the next off-peak window ends.'],
         update8: ['Compatibilidade alargada com navegadores antigos.', 'Added a simpler view for older browsers.'],
         update7: ['A aplicação chama-se WattNow em inglês e É Vazio? em português.', 'The app is called WattNow in English and É Vazio? in Portuguese.'],
         update6: ['Os períodos usam as cores dos semáforos, com texto branco sobre verde e vermelho e preto sobre amarelo.', 'Tariff periods now use traffic-light colours with white text on green and red, and black text on yellow.'],
@@ -258,6 +261,29 @@
             btn.textContent = t(hidden ? 'show' : 'hide');
         }
     }
+    // Keep each tick at its boundary. Stagger labels when nearby times would overlap.
+    function positionTimes() {
+        array(document.querySelectorAll('.axis')).forEach(function (axis) {
+            var width = axis.clientWidth;
+            if (!width)
+                return;
+            var edges = [];
+            array(axis.children).forEach(function (tick) {
+                var label = tick.firstChild;
+                var x = width * Number(tick.getAttribute('data-position'));
+                var w = label.offsetWidth;
+                var left = Math.max(0, Math.min(width - w, x - w / 2));
+                var lane = 0;
+                while (edges[lane] > left - 6)
+                    lane++;
+                edges[lane] = left + w;
+                tick.style.height = (lane * 1.6 + .5) + 'em';
+                label.style.left = (left - x) + 'px';
+            });
+            axis.style.height = edges.length ? (edges.length * 1.6 + .5) + 'em' : '0';
+        });
+    }
+    window.addEventListener('resize', positionTimes);
     function draw(now) {
         if (now === void 0) { now = Date.now(); }
         timers = [];
@@ -301,7 +327,7 @@
             refresh = now + 60000 - now % 60000;
             var announcements_1 = [];
             modes.forEach(function (meter, index) {
-                var _a = forecast(data, Object.assign({}, opts_1, { meter: meter }), now), spans = _a.spans, nextOff = _a.nextOff;
+                var _a = forecast(data, Object.assign({}, opts_1, { meter: meter }), now), spans = _a.spans, nextOff = _a.nextOff, nextOffEnd = _a.nextOffEnd;
                 var current = spans[0];
                 var name = meter === 'auto' ? '' : t(meter) + ' · ';
                 var hero = node(results, 'section', 'hero ' + current.band);
@@ -321,7 +347,10 @@
                 node(copy, 'div', '', nextLabel);
                 var nextText = nextOff ? stamp_1(nextOff) : t('missing');
                 node(copy, 'strong', 'next', nextText);
-                announcements_1.push([name + t(current.band), endText, nextLabel, nextText].join('. '));
+                var offEnd = nextOffEnd ? t('until') + ' ' + stamp_1(nextOffEnd) : '';
+                if (offEnd)
+                    node(copy, 'div', 'offEnd', offEnd);
+                announcements_1.push([name + t(current.band), endText, nextLabel, nextText, offEnd].join('. '));
                 var panel = node(results, 'section', 'panel');
                 var line = node(panel, 'div', 'line');
                 node(line, 'h3', '', name + t('day'));
@@ -336,13 +365,19 @@
                 var graph = node(panel, 'div');
                 graph.setAttribute('aria-hidden', 'true');
                 var strip = node(graph, 'div', 'strip');
-                for (var _c = 0, spans_1 = spans; _c < spans_1.length; _c++) {
-                    var s = spans_1[_c];
-                    node(strip, 'span', s.band).style.flexGrow = Math.min(end, s.end || end) - s.start;
-                }
                 var axis = node(graph, 'div', 'axis');
-                for (var i = 0; i <= 4; i++)
-                    node(axis, 'span', '', time_1.format(now + (end - now) * i / 4));
+                spans.forEach(function (s, i) {
+                    var fraction = (s.start - now) / (end - now);
+                    var segment = node(strip, 'span', s.band);
+                    segment.style.left = (100 * fraction) + '%';
+                    segment.style.right = (100 * (end - Math.min(end, s.end || end)) / (end - now)) + '%';
+                    if (!i)
+                        return;
+                    var tick = node(axis, 'div', 'tick');
+                    tick.style.left = segment.style.left;
+                    tick.setAttribute('data-position', String(fraction));
+                    node(tick, 'time', '', time_1.format(s.start)).dateTime = new Date(s.start).toISOString();
+                });
                 if (end < horizon)
                     node(panel, 'p', '', t('limited') + ' · ' + stamp_1(end));
                 var list = node(panel, basic ? 'div' : 'details');
@@ -351,9 +386,13 @@
                 spans.forEach(function (s, i) {
                     var row = node(list, 'div', 'row ' + s.band);
                     node(row, 'strong', '', t(s.band));
-                    node(row, 'time', '', (i ? '' : t('now') + ' · ') + stamp_1(s.start)).dateTime = new Date(s.start).toISOString();
+                    if (i)
+                        node(row, 'time', '', stamp_1(s.start)).dateTime = new Date(s.start).toISOString();
+                    else
+                        node(row, 'span', 'current', t('now'));
                 });
             });
+            positionTimes();
             tick(now);
             var message = announcements_1.join('. ');
             if ($('status').textContent !== message)

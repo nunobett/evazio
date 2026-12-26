@@ -90,3 +90,8 @@ Both paths passed 24 combinations each across all languages, regions,
 tariffs and cycles. Repeat with Intl, Object.fromEntries and Array.prototype.at
 disabled before navigation. Check saved region and hidden timer on reload.
 The modern view also reloaded offline. This simulation does not verify EdgeHTML.
+
+## F5 and U6 — 0.1.0-dev.9
+
+At 19:41:43 Lisbon time on 26 December 2026, switch mainland tri-hourly from daily to weekly and back. Both windows start at 22:00. Daily ends on Sunday at 08:00 and weekly on Monday at 07:00. Repeat on Monday 28 December. The weekly start moves to midnight on Tuesday. Both cases are in tests/time.mjs.
+In both Chromium paths at 320 CSS pixels, compare chart ticks with row timestamps and check that labels do not overlap across all 24 combinations.

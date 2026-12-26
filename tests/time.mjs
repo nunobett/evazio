@@ -48,3 +48,17 @@ assert.equal(period(data,opts,at),'vazio')
 assert.equal(period(data,{...opts,meter:'new'},at),'fora_de_vazio')
 assert.equal(period(data,{...opts,region:'madeira'},Date.parse('2028-01-01T00:00Z')),null)
 console.log(checks,'interval edges passed, plus DST, rollout, merged periods and expiry')
+
+// F2–F3. Same start on Saturday, different starts on Monday (Lisbon).
+for(const [day,cycle,band,start,end] of [
+  [26,'daily','ponta',26*24+22,27*24+8],
+  [26,'weekly','cheias',26*24+22,28*24+7],
+  [28,'daily','ponta',28*24+22,29*24+8],
+  [28,'weekly','ponta',29*24,29*24+7]
+]){
+  const base=Date.UTC(2026,11,0)
+  const f=forecast(data,{...opts,cycle,tariff:'threePeriod'},Date.UTC(2026,11,day,19,41,43))
+  assert.equal(f.spans[0].band,band)
+  assert.equal(f.nextOff,base+start*3600000)
+  assert.equal(f.nextOffEnd,base+end*3600000)
+}

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 0.1.0-dev.9 — 26 December 2026
+
+- Show the end of the next off-peak window when known.
+- Align chart labels with tariff changes and mark the first row as current.
+
 ### 0.1.0-dev.8 — 26 December 2026
 
 - Added a simpler browser view with the same tariff calculations, saved settings and regional schedules.

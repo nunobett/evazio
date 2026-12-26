@@ -35,7 +35,7 @@ p:not(:empty){margin:1rem 0}
 .key i{display:inline-block;width:.85rem;height:.85rem;border-radius:.25rem;border:1px solid #103f3966;flex:none}
 .key{gap:.4rem;font-size:.9rem}
 .key i:not(:first-child){margin-left:.5rem}
-.axis{display:flex;justify-content:space-between;font-size:.85rem;font-variant-numeric:tabular-nums}
+.axis{position:relative;font-size:.85rem;font-variant-numeric:tabular-nums}
 .row{background:var(--tone);color:var(--ink);padding:.8rem 1rem;margin-top:.35rem;border-radius:.5rem}
 .row time{margin-left:auto}
 summary{cursor:pointer;min-height:44px;padding:.6rem 0;font-weight:600}
@@ -63,7 +63,7 @@ button,select{padding:.45rem}
 .copy{max-width:none}
 .timer{margin:.25rem 0 .6rem}
 .next{font-size:1.18rem;max-width:75%}
-.axis span:nth-child(even){display:none}
+
 .row time{margin-left:0}}
 @media(max-width:23rem){.choices{grid-template-columns:1fr}.tools{gap:.35rem}}
 @media(forced-colors:active){.strip span{border:1px solid}.hero{border:1px solid}}
@@ -94,7 +94,12 @@ button,select{padding:.45rem}
 .fora_de_vazio,.ponta{--tone:#dc2626;--ink:#ffffff}
 .hero{border-inline-start:.55rem solid var(--tone);box-shadow:inset 2px 0 var(--ink)}
 .hero h2{display:inline-block;outline:2px solid var(--ink);background:var(--tone);color:var(--ink);padding:.06em .24em .13em;border-radius:.22em;margin:.1em 0 .2em;max-width:100%}
-.strip{height:2.1rem;gap:0}
+.strip{height:2.1rem;gap:0;position:relative;margin-bottom:0}
+.strip span{position:absolute;top:0;bottom:0}
+.tick{position:absolute;width:0;border-left:1px solid currentColor}
+.tick time{z-index:1;background:white;position:absolute;top:100%;line-height:1.55;white-space:nowrap}
+.current{margin-left:auto;font-weight:600}
+.offEnd{margin-top:.25rem}
 .strip span+span{border-left:2px solid #000000}
 .key i{width:1.15rem;height:1.15rem}
 select{border-color:#61796f}
@@ -120,3 +125,4 @@ select{border-color:#61796f}
 .basic .hero :focus{outline-color:white}
 .basic .sr{clip:rect(0,0,0,0)}
 .basic .row time{display:inline-block}
+.basic .current{margin-left:.5rem}

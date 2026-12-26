@@ -67,6 +67,28 @@ function tick(now){
   }
 }
 
+// Keep each tick at its boundary. Stagger labels when nearby times would overlap.
+function positionTimes(){
+  array(document.querySelectorAll('.axis')).forEach(axis=>{
+    const width=axis.clientWidth
+    if(!width)return
+    const edges=[]
+    array(axis.children).forEach(tick=>{
+      const label=tick.firstChild
+      const x=width*Number(tick.getAttribute('data-position'))
+      const w=label.offsetWidth
+      const left=Math.max(0,Math.min(width-w,x-w/2))
+      let lane=0
+      while(edges[lane]>left-6)lane++
+      edges[lane]=left+w
+      tick.style.height=(lane*1.6+.5)+'em'
+      label.style.left=(left-x)+'px'
+    })
+    axis.style.height=edges.length?(edges.length*1.6+.5)+'em':'0'
+  })
+}
+window.addEventListener('resize',positionTimes)
+
 function draw(now=Date.now()){
   timers=[]
   const results=$('results')
@@ -103,7 +125,7 @@ function draw(now=Date.now()){
     refresh=now+60000-now%60000
     const announcements=[]
     modes.forEach((meter,index)=>{
-      const {spans,nextOff}=forecast(data,Object.assign({},opts,{meter}),now)
+      const {spans,nextOff,nextOffEnd}=forecast(data,Object.assign({},opts,{meter}),now)
       const current=spans[0]
       const name=meter==='auto'?'':t(meter)+' · '
       const hero=node(results,'section','hero '+current.band)
@@ -123,7 +145,9 @@ function draw(now=Date.now()){
       node(copy,'div','',nextLabel)
       const nextText=nextOff?stamp(nextOff):t('missing')
       node(copy,'strong','next',nextText)
-      announcements.push([name+t(current.band),endText,nextLabel,nextText].join('. '))
+      const offEnd=nextOffEnd?t('until')+' '+stamp(nextOffEnd):''
+      if(offEnd)node(copy,'div','offEnd',offEnd)
+      announcements.push([name+t(current.band),endText,nextLabel,nextText,offEnd].join('. '))
 
       const panel=node(results,'section','panel')
       const line=node(panel,'div','line')
@@ -138,9 +162,18 @@ function draw(now=Date.now()){
       const graph=node(panel,'div')
       graph.setAttribute('aria-hidden','true')
       const strip=node(graph,'div','strip')
-      for(const s of spans) node(strip,'span',s.band).style.flexGrow=Math.min(end,s.end||end)-s.start
       const axis=node(graph,'div','axis')
-      for(let i=0;i<=4;i++) node(axis,'span','',time.format(now+(end-now)*i/4))
+      spans.forEach((s,i)=>{
+        const fraction=(s.start-now)/(end-now)
+        const segment=node(strip,'span',s.band)
+        segment.style.left=(100*fraction)+'%'
+        segment.style.right=(100*(end-Math.min(end,s.end||end))/(end-now))+'%'
+        if(!i)return
+        const tick=node(axis,'div','tick')
+        tick.style.left=segment.style.left
+        tick.setAttribute('data-position',String(fraction))
+        node(tick,'time','',time.format(s.start)).dateTime=new Date(s.start).toISOString()
+      })
       if(end<horizon) node(panel,'p','',t('limited')+' · '+stamp(end))
       const list=node(panel,basic?'div':'details')
       list.open=!!opened[index]
@@ -148,9 +181,11 @@ function draw(now=Date.now()){
       spans.forEach((s,i)=>{
         const row=node(list,'div','row '+s.band)
         node(row,'strong','',t(s.band))
-        node(row,'time','',(i?'':t('now')+' · ')+stamp(s.start)).dateTime=new Date(s.start).toISOString()
+        if(i)node(row,'time','',stamp(s.start)).dateTime=new Date(s.start).toISOString()
+        else node(row,'span','current',t('now'))
       })
     })
+    positionTimes()
     tick(now)
     const message=announcements.join('. ')
     if($('status').textContent!==message) $('status').textContent=message

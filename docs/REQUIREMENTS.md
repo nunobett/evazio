@@ -43,3 +43,8 @@ These FURPS+ requirements describe expected behaviour. “Must” marks a requir
 ## + — Additional constraints
 
 See [design, implementation and deployment constraints](CONSTRAINTS.md).
+
+## Forecast presentation
+
+- **F5** Recalculate all results on each selector change. Show both boundaries of the next off-peak window when available.
+- **U6** Place time labels at actual tariff changes. Stagger nearby labels. Identify the current row without suggesting that the viewing time is a transition.

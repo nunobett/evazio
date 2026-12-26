@@ -71,7 +71,7 @@ export function forecast(data, opts, now) {
   const first=period(data,opts,now)
   if (!first) throw Error('No current schedule')
   const spans=[{start:now,band:first}]
-  let nextOff
+  let nextOff, nextOffEnd
   const horizon=now+24*3600000
   for(let at=(Math.floor(now/step)+1)*step; at<=now+96*3600000; at+=step) {
     const band=period(data,opts,at)
@@ -79,12 +79,13 @@ export function forecast(data, opts, now) {
       spans[spans.length-1].end=at
       spans[spans.length-1].changed=!!band
       if (!band) break
+      if (nextOff && !nextOffEnd) nextOffEnd=at
       if (band==='vazio' && !nextOff) nextOff=at
       spans.push({start:at,band})
     }
-    if (at>=horizon && nextOff) break
+    if (at>=horizon && nextOffEnd) break
   }
-  return {spans:spans.filter(s=>s.start<horizon),nextOff}
+  return {spans:spans.filter(s=>s.start<horizon),nextOff,nextOffEnd}
 }
 
 const values=obj=>Object.keys(obj).map(k=>obj[k])
