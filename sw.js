@@ -1,6 +1,6 @@
 // Update the release key whenever any cached file changes.
 const prefix='evazio:'+self.registration.scope+':'
-const key=prefix+'0.1.0-dev.1'
+const key=prefix+'0.1.0-dev.2'
 const files=['./','./index.html','./src/style.css','./src/app.mjs','./src/time.mjs',
   './src/labels.mjs','./src/hills.svg','./icon.svg','./apple.png','./192.png','./512.png',
   './app.webmanifest','./data/PT/schedules.json']

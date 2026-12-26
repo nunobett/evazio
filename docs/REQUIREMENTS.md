@@ -16,6 +16,8 @@ These FURPS+ requirements describe expected behaviour. “Must” marks a requir
 
 - **U3** Follow the [WCAG 3 draft and WCAG 2.2 AA test baseline](TESTING.md). Support keyboard use, visible focus, screen readers and reflow. Let users hide the changing countdown.
 
+- **U4** Keep tariff controls and forecasts on the default tab. Put schedules, sources and a concise bilingual change log on a separate keyboard-accessible More information tab.
+
 ## R — Reliability
 
 - **R1** Evaluate the current instant against the schedule’s local time zone. Display times in the browser’s time zone and label it when it differs. A user travelling abroad must see the same active period for the same contract and instant.

@@ -1,4 +1,8 @@
 export const labels={
+  home:['Tarifa','Tariff'],info:['Mais informações','More information'],
+  changes:['Novidades','What’s new'],history:['Histórico completo (em inglês)','Full changelog'],
+  update2:['Os horários, as fontes da ERSE e as novidades estão agora neste separador.','This tab now brings together schedules, ERSE sources and recent changes.'],
+  update1:['A versão da aplicação passou a estar visível no rodapé.','The footer now shows the app version.'],
   region:['Região','Region'],mainland:['Portugal continental','Mainland Portugal'],azores:['Açores','Azores'],
   tariff:['Tarifa','Tariff'],two:['Bi-horária','Two-period'],three:['Tri-horária','Three-period'],
   cycle:['Ciclo','Cycle'],daily:['Diário','Daily'],weekly:['Semanal','Weekly'],

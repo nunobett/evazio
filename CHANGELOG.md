@@ -2,10 +2,20 @@
 
 ## Unreleased
 
-- Adopted Semantic Versioning 2.0.0 for development builds and releases.
+### 0.1.0-dev.2 — 26 December 2026
 
-- Implemented bilingual browser and PWA modes, tariff forecasts, saved selections and offline caching.
+- Moved schedules, the 2027 changeover explanation and ERSE sources to **More information**.
+- Added bilingual release notes and a link to this log. Use the arrow keys, Home or End to switch tabs.
 
-- Recorded FURPS+ requirements and constraints.
-- Organised project guidance, decision records and management documents.
-- Added Portuguese BTN schedules for 2026 and 2027 with regional validity and source references.
+- Fixed the version consistency test so the cache suite runs again.
+
+### 0.1.0-dev.1 — 26 December 2026
+
+- Adopted [Semantic Versioning](docs/VERSIONING.md) and displayed the version in the footer.
+- Linked offline cache updates to the application version.
+
+### Initial implementation — 26 December 2026
+
+- Added current tariff, countdown and 24-hour forecast for two- and three-period contracts.
+- Covered mainland Portugal, Madeira and the Azores, including the phased 2027 mainland transition.
+- Added Portuguese and British English, saved selections and offline PWA support.

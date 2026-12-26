@@ -10,6 +10,8 @@ The device clock supplies the instant. Your browser's time zone determines the d
 
 See the [current version](VERSION), [SemVer policy](docs/VERSIONING.md) and [change log](CHANGELOG.md).
 
+Open **More information** for the schedule data, ERSE references and recent changes. Use Left/Right, Home or End when a tab has focus.
+
 ## Run locally
 
 From the repository root run `python3 -m http.server 8080 --bind 127.0.0.1`

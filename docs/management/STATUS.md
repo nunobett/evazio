@@ -9,3 +9,5 @@ Public deployment has not been enabled by this change. Complete the
 [release tasks](TASKS.md) before publishing.
 
 Development builds follow [SemVer](../VERSIONING.md). See [VERSION](../../VERSION) for the current identifier.
+
+The More information tab now holds schedule references and recent changes (U4).

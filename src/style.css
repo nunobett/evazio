@@ -79,3 +79,11 @@ button,select{padding:.45rem}
 }
 @media(display-mode:standalone){#install{display:none}}
 @media(forced-colors:active){.axis,.strip{display:none}}
+
+.tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.35rem}
+.tabs button{background:transparent;color:#425f56;border:0;border-bottom:3px solid transparent;border-radius:0;min-width:0;overflow-wrap:anywhere}
+.tabs button[aria-selected=true]{border-color:currentColor;color:#103f39;font-weight:750}
+.tabs button:hover{background:#e5eee2}
+#info h2{font-size:1.55rem;letter-spacing:-.03em}
+#info h3{margin-top:1.3rem}
+#info li{margin:.65rem 0}

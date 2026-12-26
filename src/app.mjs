@@ -5,6 +5,26 @@ const $=id=>document.getElementById(id)
 const keys=['region','tariff','cycle','meter','lang']
 const read=()=>Object.fromEntries(keys.map(k=>[k,$(k).value]))
 const t=k=>labels[k][$('lang').value==='pt-PT'?0:1]
+const tabs=[$('homeTab'),$('infoTab')]
+function selectTab(active){
+  for(const tab of tabs){
+    const selected=tab===active
+    tab.tabIndex=selected?0:-1
+    tab.setAttribute('aria-selected',String(selected))
+    $(tab.getAttribute('aria-controls')).hidden=!selected
+  }
+  active.focus()
+  if(active===tabs[0] && data) draw()
+}
+for(const [index,tab] of tabs.entries()){
+  tab.onclick=()=>selectTab(tab)
+  tab.onkeydown=event=>{
+    const target={Home:0,End:1,ArrowLeft:1-index,ArrowRight:1-index}[event.key]
+    if(typeof target!=='number')return
+    event.preventDefault()
+    selectTab(tabs[target])
+  }
+}
 const prefs='evazio.v1'
 const preferred=(navigator.languages||[navigator.language]).find(l=>/^(pt|en)\b/i.test(l))
 $('lang').value=preferred?.toLowerCase().startsWith('pt')?'pt-PT':'en-GB'
