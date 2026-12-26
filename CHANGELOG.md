@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 0.1.0-dev.3 — 26 December 2026
+
+- Show the regional clock beside the supply location and explain device time when the zones differ.
+- Highlight tariff periods with stronger colours and text labels.
+- Show a cache notice only when offline.
+
 ### 0.1.0-dev.2 — 26 December 2026
 
 - Moved schedules, the 2027 changeover explanation and ERSE sources to **More information**.

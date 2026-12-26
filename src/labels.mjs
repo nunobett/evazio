@@ -14,7 +14,8 @@ export const labels={
   next:['Próximo vazio','Next off-peak'],again:['Novo período de vazio','Following off-peak period'],
   day:['Próximas 24 horas','Next 24 hours'],list:['Ver períodos e horas de início','Periods and start times'],
   limited:['Fim dos dados disponíveis','End of available data'],missing:['Sem dados para o próximo período','Next period unavailable'],
-  local:['Hora local','Local time'],supply:['Instalação','Supply'],
+  local:['Horários na hora do dispositivo:','Times shown in device time:'],
+  update3:['Fuso horário junto à região, cores mais fortes e aviso apenas quando não há Internet.','Regional clock beside the location, stronger tariff colours and offline-only notifications.'],
   about:['Horários e fontes','Schedules and sources'],
   terms:['Selecione a região da instalação e confirme a tarifa e o ciclo na fatura. Os horários BTN da ERSE podem não corresponder a ofertas especiais. As horas são apresentadas no fuso horário do dispositivo.','Choose the supply region and check your bill for the tariff and cycle. Standard ERSE low-voltage schedules may differ from special offers. Times use your device’s time zone.'],
   transition:['Em Portugal continental, entre julho e dezembro de 2027, confirme com o operador se o contador já mudou. A previsão pressupõe que a configuração se mantém até ao fim do prazo.','On the mainland, check with your operator during July–December 2027. Forecasts assume the selected meter setting continues until the rollout deadline.'],
@@ -22,9 +23,10 @@ export const labels={
   install:['Instalar','Install'],close:['Fechar','Close'],
   ios:['iPhone e iPad · No Safari, toque em Partilhar e em Adicionar ao ecrã principal. Ative a opção de abrir como aplicação web, se disponível.','iPhone and iPad · In Safari, tap Share, then Add to Home Screen. Enable Open as Web App if offered.'],
   android:['Android · No menu do Chrome, escolha Adicionar ao ecrã principal ou Instalar aplicação.','Android · In the Chrome menu, choose Add to Home screen or Install app.'],
-  offline:['Para usar sem rede, abra primeiro com ligação e aguarde até os dados ficarem disponíveis.','For offline use, open online first and wait for the offline-ready message.'],
-  ready:['Disponível sem ligação à Internet','Ready for offline use'],cached:['Sem rede · horários guardados','Offline · saved schedules'],
-  unavailable:['Modo offline indisponível','Offline mode unavailable'],retry:['Tentar novamente','Try again'],
+  offline:['Para usar sem rede, abra a aplicação com Internet e deixe-a carregar por completo.','For offline use, first open the app online and let it load fully.'],
+  disconnected:['Sem ligação à Internet.','No internet connection.'],
+  cached:['Sem ligação à Internet. A usar horários em cache.','No internet connection. Using cached schedules.'],
+  retry:['Tentar novamente','Try again'],
   error:['Horário indisponível. Verifique a data, a ligação e a validade dos dados.','Schedule unavailable. Check your date, connection and data coverage.'],
   review:['Confirme os horários com a ERSE. Os dados precisam de revisão.','Check with ERSE. The data is due for review.']
 }

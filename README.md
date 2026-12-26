@@ -33,7 +33,7 @@ Opening index.html directly from disk will not load the modules and data.
 
 - iPhone or iPad in Safari — Share → Add to Home Screen. Enable Open as Web App if offered.
 - Android in Chrome — open the menu and choose Add to Home screen or Install app.
-- Open online first and wait for the offline-ready message. Keep the site data
+- Open online first and let the first load finish. Keep the site data
   to retain offline access. After updates, close all app windows and tabs and
   reopen online to allow the new cache to take over.
 

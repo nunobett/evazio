@@ -28,7 +28,7 @@ for(const [index,tab] of tabs.entries()){
 const prefs='evazio.v1'
 const preferred=(navigator.languages||[navigator.language]).find(l=>/^(pt|en)\b/i.test(l))
 $('lang').value=preferred?.toLowerCase().startsWith('pt')?'pt-PT':'en-GB'
-let explicitLanguage=false, hidden=false, data, ready=false, failed=false, refresh=0, zone, timers=[]
+let explicitLanguage=false, hidden=false, data, ready=false, refresh=0, zone, timers=[]
 try {
   const saved=JSON.parse(localStorage.getItem(prefs)||'{}')
   for(const key of keys) if([...$(key).options].some(o=>o.value===saved[key])) $(key).value=saved[key]
@@ -41,7 +41,7 @@ function save(){
 }
 
 function network(){
-  $('network').textContent=failed?t('unavailable'):ready?t(navigator.onLine?'ready':'cached'):''
+  $('network').textContent=navigator.onLine?'':t(ready && data?'cached':'disconnected')
 }
 function translate(){
   document.documentElement.lang=$('lang').value
@@ -82,7 +82,9 @@ function draw(now=Date.now()){
     const date=format({weekday:'short',day:'numeric',month:'short',timeZoneName:'short'})
     const time=format({})
     const stamp=ms=>date.format(ms)
-    $('zone').textContent=t('local')+' · '+zone+(zone===supply?'':' · '+t('supply')+' · '+supply)
+    const clockAt=timeZone=>new Intl.DateTimeFormat(opts.lang,{timeZone,hour:'2-digit',minute:'2-digit'}).format(now)
+    $('regionZone').textContent=clockAt(supply)+' · '+supply
+    $('zone').textContent=zone===supply?'':t('local')+' '+clockAt(zone)+' · '+zone
     if(new Date(now).toISOString().slice(0,10)>data.reviewBy) $('zone').textContent+=' · '+t('review')
     const modes=scenarios(data,opts.region,now,opts.meter)
     $('change').hidden=modes[0]==='auto'
@@ -166,6 +168,7 @@ async function start(){
       a.lang='pt'
     }
   }catch{ data=null }
+  network()
   draw()
   setInterval(()=>{
     if(document.hidden)return
@@ -180,5 +183,5 @@ start()
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
     .then(()=>navigator.serviceWorker.ready).then(()=>{ready=true;network()})
-    .catch(()=>{failed=true;network()})
-}else{failed=true;network()}
+    .catch(()=>{network()})
+}else{network()}
