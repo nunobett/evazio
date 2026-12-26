@@ -15,16 +15,21 @@ function check(name,a,b,min){
   console.log(name,ratio.toFixed(2))
   assert.ok(ratio>=min,name)
 }
-const ink=css.match(/\.row\{background:var\(--tone\);color:(#\w+)/)[1]
-const bands=new Set()
-for(const [,selectors,tone] of css.matchAll(/([.\w,]+)\{--tone:(#\w+)/g)){
-  for(const band of selectors.split(',')) bands.add(band)
-  check(selectors+' text',ink,tone,4.5)
-  check(selectors+' against separator',tone,'#10352e',3)
+const bands=new Map()
+for(const [,selectors,tone,ink] of css.matchAll(/([.\w,]+)\{--tone:(#\w+);--ink:(#\w+)\}/g)){
+  for(const band of selectors.split(',')) bands.set(band,tone)
+  check(selectors+' text and card outlines',ink,tone,4.5)
+  check(selectors+' against separator',tone,'#000000',3)
 }
-assert.deepEqual(bands,new Set(['.vazio','.fora_de_vazio','.cheias','.ponta']))
-assert.ok(css.includes('.fora_de_vazio,.ponta{--tone:#ffb5bc}'))
+assert.deepEqual(Object.fromEntries(bands),{
+  '.vazio':'#15803d','.cheias':'#facc15','.fora_de_vazio':'#dc2626','.ponta':'#dc2626'
+})
+for(const selector of ['.row','.hero h2']){
+  const rule=css.split('\n'+selector+'{')[1].split('}')[0]
+  assert.ok(rule.includes('background:var(--tone);color:var(--ink)'))
+}
 assert.ok(css.includes('.strip span,.key i{background:var(--tone)}'))
-assert.ok(css.includes('.strip,.key i{outline:2px solid #10352e}'))
-check('Timeline outline','#10352e','#ffffff',3)
+assert.ok(css.includes('.strip,.key i{outline:2px solid #000000}'))
+assert.ok(css.includes('.strip span+span{border-left:2px solid #000000}'))
+check('Timeline outline','#000000','#ffffff',3)
 check('Select border',css.match(/select\{border-color:(#\w+)/)[1],css.match(/:root\{.*background:(#\w+)/)[1],3)

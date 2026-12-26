@@ -1,6 +1,7 @@
 export const labels={
   home:['Tarifa','Tariff'],info:['Mais informações','More information'],
   changes:['Novidades','What’s new'],history:['Histórico completo (em inglês)','Full changelog'],
+  update6:['Os períodos usam as cores dos semáforos, com texto branco sobre verde e vermelho e preto sobre amarelo.','Tariff periods now use traffic-light colours with white text on green and red, and black text on yellow.'],
   update5:['Fora de vazio e Ponta usam o mesmo vermelho em toda a aplicação.','Peak uses the same red across both tariffs.'],
   update4:['Cada linha do horário apresenta a cor e o nome do período tarifário.','Each schedule row now shows the tariff colour alongside the period name.'],
   update2:['Os horários, as fontes da ERSE e as novidades estão agora neste separador.','This tab now brings together schedules, ERSE sources and recent changes.'],

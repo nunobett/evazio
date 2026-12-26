@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 0.1.0-dev.6 — 26 December 2026
+
+- Switched to saturated traffic-light colours with contrasting labels and timeline separators.
+
 ### 0.1.0-dev.5 — 26 December 2026
 
 - Matched Fora de vazio to Ponta in red across the card, timeline, legend and list.

@@ -9,6 +9,12 @@ service worker simulation checked 13 assets, manifest sizes and cache isolation.
 A separate mock DOM smoke check exercised 24 combinations and the comparison view.
 These checks do not establish browser compatibility or accessibility conformance.
 
+## Traffic-light palette — 0.1.0-dev.6
+
+The declared contrast ratios for text on green, yellow and red are 5.02:1,
+13.71:1 and 4.83:1. Black separators have at least 4.19:1 against every band.
+Run `node tests/contrast.mjs` to check the palette and the card and row rules.
+
 ## Palette checks — 0.1.0-dev.5
 
 The timeline now shares the row colours. Test contrast against dark separators and the outline against white. Check that both Peak classes share one colour.
