@@ -1,8 +1,15 @@
 # É Vazio?
 
-É Vazio? is a web app for checking whether electricity is currently off-peak
-(*vazio*) in Portugal. It shows the current tariff period, upcoming periods
+É Vazio? is a planned web app for checking whether electricity is currently off-peak
+(*vazio*) in Portugal. It will show the current tariff period, upcoming periods
 and a live countdown to the next change, helping you plan when to run appliances.
+
+## Requirements and hosting
+
+The [FURPS+ requirements](CONSTRAINTS.md) describe the planned application.
+The project is at the [requirements stage](STATUS.md). Public hosting on
+GitHub Pages is planned. This section will include the publishing steps
+and public URL once the deployment configuration has been agreed.
 
 ## Licences
 
