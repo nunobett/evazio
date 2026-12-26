@@ -1,6 +1,6 @@
-# É Vazio? requirements and constraints
+# É Vazio? requirements
 
-These FURPS+ requirements describe planned behaviour. “Must” marks a requirement and “prefer” marks a preference. The requirements come from the project owner. The countdown also appears in the original [project description](README.md).
+These FURPS+ requirements describe planned behaviour. “Must” marks a requirement and “prefer” marks a preference. The requirements come from the project owner. The countdown also appears in the original [project description](../README.md).
 
 ## F — Functionality
 
@@ -30,8 +30,6 @@ These FURPS+ requirements describe planned behaviour. “Must” marks a require
 - **S2** Write all project documentation in British English. Follow FURPS+ throughout the documentation and refer to these identifiers when describing requirements. Use Mermaid or PlantUML for all diagrams embedded in or linked from Markdown.
 - **S3** Make every fact or data item taken from an external website traceable to its source. Cite the publisher, page title, URL, access date and relevant section or table alongside the claim or via a source identifier. Link each sourced schedule to its evidence and record its applicable dates where available.
 
-## + — Design, implementation and deployment constraints
+## + — Additional constraints
 
-- **+1** Deliver a web application using only HTML, CSS and JavaScript. Prefer a Progressive Web App (PWA). Installation and offline behaviour remain to be defined.
-- **+2** Keep the main application data, including tariff structures, cycles and schedules, in a JSON file. Schedule updates must be possible without editing the calculation logic.
-- **+3** Publish the application as a public GitHub Pages site once authorised. Include reproducible hosting instructions in the [README](README.md), covering the publishing source, configuration and verification of the public URL.
+See [design, implementation and deployment constraints](CONSTRAINTS.md).

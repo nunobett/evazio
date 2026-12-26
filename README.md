@@ -6,12 +6,18 @@ and a live countdown to the next change, helping you plan when to run appliances
 
 ## Requirements and hosting
 
-The [FURPS+ requirements](CONSTRAINTS.md) describe the planned application.
-The project is at the [requirements stage](STATUS.md). Public hosting on
+The [FURPS+ requirements](docs/REQUIREMENTS.md) describe the planned application.
+The project is at the [requirements stage](docs/management/STATUS.md). Public hosting on
 GitHub Pages is planned. This section will include the publishing steps
 and public URL once the deployment configuration has been agreed.
 
+See the [context](docs/CONTEXT.md), [constraints](docs/CONSTRAINTS.md),
+[glossary](docs/GLOSSARY.md), [architecture](docs/ARCHITECTURE.md),
+[test plan](docs/TESTING.md) and [roadmap](docs/management/ROADMAP.md).
+
 ## Licences
+
+See the [licence guide](LICENSE.md) for the scope of each licence.
 
 - **Source code**, including code examples in the documentation, is licensed
   under the [GNU Affero General Public License v3.0](LICENSE-AGPL.md).

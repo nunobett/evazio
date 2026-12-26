@@ -2,7 +2,8 @@
 
 ## 26 December 2026 — Requirements only
 
-The [FURPS+ requirements and constraints](CONSTRAINTS.md) are recorded.
+The [FURPS+ requirements and constraints](../REQUIREMENTS.md) are recorded alongside the [constraints](../CONSTRAINTS.md).
+The repository layout is in place. See [outstanding tasks](TASKS.md).
 Wait for explicit authorisation from the project owner before building
 the application or configuring deployment.
 
