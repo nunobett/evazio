@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-### 0.1.0-dev.10 — 26 December 2026
+### 0.1.0-dev.11 — 26 December 2026
 
-- Include both names in each manifest’s full name and description. Keep the localised short name and Apple title.
+- Reverted the dual-name experiment from 0.1.0-dev.10. Restored É Vazio? for Portuguese installations and WattNow for English installations.
 
 ### 0.1.0-dev.9 — 26 December 2026
 

@@ -1,5 +1,5 @@
 {
-  "name": "É Vazio? – WattNow",
+  "name": "É Vazio?",
   "short_name": "É Vazio?",
   "id": "./",
   "scope": "./",
@@ -21,12 +21,11 @@
   ],
   "lang": "pt-PT",
   "name_localized": {
-    "pt": "É Vazio? – WattNow",
-    "en": "WattNow – É Vazio?"
+    "en": "WattNow",
+    "pt": "É Vazio?"
   },
   "short_name_localized": {
     "en": "WattNow",
     "pt": "É Vazio?"
-  },
-  "description": "É Vazio? / WattNow – Horários tarifários de eletricidade em Portugal."
+  }
 }

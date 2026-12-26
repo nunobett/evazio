@@ -16,5 +16,3 @@ Open checks, not confirmed failures. Record results in [Testing](../TESTING.md).
 - [ ] Check both orientations, 320 CSS pixels, 400% zoom, text spacing and touch targets in browser and installed modes (1.3.4, 1.4.10, 1.4.12, 2.5.8).
 
 - [ ] S4 — On EdgeHTML 14.14393 check startup, regional clocks, timer, saved settings after reopening, both languages, narrow layout and tab focus. Compare the active period with a modern device at the same instant.
-
-- [ ] F5 — Check both Spotlight queries on existing and new iOS installations using the [test plan](../TESTING.md).

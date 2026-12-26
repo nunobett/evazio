@@ -9,7 +9,7 @@ These FURPS+ requirements describe expected behaviour. “Must” marks a requir
 - **F3** Remember both selections across visits in the same browser. Let users change either selection and apply the new combination immediately.
 - **F4** Support at least Portuguese (Portugal) and British English. Detect the browser’s preferred languages, current time and time zone. Use the best supported language and format dates and times according to browser preferences.
 
-- **F5** Display WattNow in English and É Vazio? in Portuguese, including the browser title and accessible navigation name. Suggest a Home Screen name based on the preferred browser language independently of manual interface changes. Include both names in the full manifest name and description. Keep the short name and Apple title localised.
+- **F5** Display WattNow in English and É Vazio? in Portuguese, including the browser title and accessible navigation name. Suggest a Home Screen name based on the preferred browser language independently of manual interface changes.
 
 ## U — Usability
 
@@ -46,5 +46,5 @@ See [design, implementation and deployment constraints](CONSTRAINTS.md).
 
 ## Forecast presentation
 
-- **F6** Recalculate all results on each selector change. Show both boundaries of the next off-peak window when available.
+- **F5** Recalculate all results on each selector change. Show both boundaries of the next off-peak window when available.
 - **U6** Place time labels at actual tariff changes. Stagger nearby labels. Identify the current row without suggesting that the viewing time is a transition.
