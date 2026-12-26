@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Adopted Semantic Versioning 2.0.0 for development builds and releases.
+
 - Implemented bilingual browser and PWA modes, tariff forecasts, saved selections and offline caching.
 
 - Recorded FURPS+ requirements and constraints.

@@ -25,3 +25,9 @@ Follow S2 and S3 in [requirements](docs/REQUIREMENTS.md). Use British
 English, FURPS+ identifiers and Mermaid or PlantUML diagrams. Record web
 sources when collecting information. Verify links, consistency and scope
 before finishing. Leave unrelated files alone.
+
+## Versioning
+
+Follow [Semantic Versioning](docs/VERSIONING.md). For changes to cached
+files, update VERSION, the footer, the service worker cache key and the
+change log together. Run both Node test suites before committing.

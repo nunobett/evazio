@@ -7,3 +7,5 @@ The owner authorised implementation. Browser and installable modes share the
 when neither supported language is preferred. See [test evidence](../TESTING.md).
 Public deployment has not been enabled by this change. Complete the
 [release tasks](TASKS.md) before publishing.
+
+Development builds follow [SemVer](../VERSIONING.md). See [VERSION](../../VERSION) for the current identifier.

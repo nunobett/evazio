@@ -6,6 +6,10 @@ expand the next 24 hours for a text alternative to the chart. The initial exampl
 is mainland Portugal, two periods and a daily cycle. Check these settings before use.
 The device clock supplies the instant. Your browser's time zone determines the display.
 
+## Versioning
+
+See the [current version](VERSION), [SemVer policy](docs/VERSIONING.md) and [change log](CHANGELOG.md).
+
 ## Run locally
 
 From the repository root run `python3 -m http.server 8080 --bind 127.0.0.1`
@@ -14,8 +18,7 @@ Opening index.html directly from disk will not load the modules and data.
 
 ## Publish on GitHub Pages
 
-1. Confirm the [release checks](docs/TESTING.md). For updates, change the cache
-   release key in sw.js in the same commit as the updated assets or tariff data.
+1. Confirm the [release checks](docs/TESTING.md). Follow the [version checklist](docs/VERSIONING.md) for updated assets or tariff data.
 2. On GitHub, open the repository's **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select **main**, choose **/ (root)** and save. This makes the site public.
