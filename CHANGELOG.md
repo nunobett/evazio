@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 0.1.0-dev.12 — 26 December 2026
+
+- Synchronise the Apple title and manifest with the selected language at startup and after switching languages.
+
 ### 0.1.0-dev.11 — 26 December 2026
 
 - Reverted the dual-name experiment from 0.1.0-dev.10. Restored É Vazio? for Portuguese installations and WattNow for English installations.

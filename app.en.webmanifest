@@ -19,13 +19,5 @@
       "type": "image/png"
     }
   ],
-  "lang": "en-GB",
-  "name_localized": {
-    "en": "WattNow",
-    "pt": "É Vazio?"
-  },
-  "short_name_localized": {
-    "en": "WattNow",
-    "pt": "É Vazio?"
-  }
+  "lang": "en-GB"
 }

@@ -142,6 +142,7 @@
         home: ['Tarifa', 'Tariff'], info: ['Mais informações', 'More information'],
         changes: ['Novidades', 'What’s new'], history: ['Histórico completo (em inglês)', 'Full changelog'],
         brand: ['É Vazio?', 'WattNow'],
+        update12: ['O nome sugerido na instalação acompanha o idioma selecionado.', 'The suggested installation name now follows your selected language.'],
         update9: ['A barra mostra as mudanças de período e o cartão indica quando termina o próximo vazio.', 'The chart marks tariff changes and the card shows when the next off-peak window ends.'],
         update8: ['Compatibilidade alargada com navegadores antigos.', 'Added a simpler view for older browsers.'],
         update7: ['A aplicação chama-se WattNow em inglês e É Vazio? em português.', 'The app is called WattNow in English and É Vazio? in Portuguese.'],
@@ -237,8 +238,7 @@
         $('network').textContent = navigator.onLine ? '' : t(ready && data ? 'cached' : 'disconnected');
     }
     function translate() {
-        document.title = t('brand');
-        document.documentElement.lang = $('lang').value;
+        setInstallationLanguage($('lang').value);
         array(document.querySelectorAll('[data-t]')).forEach(function (el) { return el.textContent = t(el.dataset.t); });
         network();
     }

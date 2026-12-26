@@ -17,12 +17,21 @@
       break
     }
   }
-  document.documentElement.lang = portuguese ? 'pt-PT' : 'en-GB'
-  document.title = portuguese ? 'É Vazio?' : 'WattNow'
-  document.querySelector('meta[name="apple-mobile-web-app-title"]').content = document.title
+  try {
+    var savedLanguage = JSON.parse(localStorage.getItem('evazio.v1') || '{}').lang
+    if (savedLanguage === 'pt-PT' || savedLanguage === 'en-GB') portuguese = savedLanguage === 'pt-PT'
+  } catch (error) { /* Use browser preferences when storage is unavailable. */ }
   var manifest = document.createElement('link')
   manifest.rel = 'manifest'
-  manifest.href = portuguese ? './app.webmanifest' : './app.en.webmanifest'
+  function setInstallationLanguage(lang) {
+    var pt = lang === 'pt-PT'
+    document.documentElement.lang = lang
+    document.title = pt ? 'É Vazio?' : 'WattNow'
+    document.querySelector('meta[name="apple-mobile-web-app-title"]').content = document.title
+    var path = pt ? './app.webmanifest' : './app.en.webmanifest'
+    if (manifest.getAttribute('href') !== path) manifest.href = path
+  }
+  setInstallationLanguage(portuguese ? 'pt-PT' : 'en-GB')
   document.head.appendChild(manifest)
 </script>
 <link rel="icon" href="./icon.svg">
@@ -61,6 +70,7 @@
 <a href="./data/PT/schedules.json" data-t="raw"></a><ul id="sources"></ul></div>
 <div class="panel">
 <h2 data-t="changes"></h2>
+<h3>0.1.0-dev.12</h3><p data-t="update12"></p>
 <h3>0.1.0-dev.9</h3><p data-t="update9"></p>
 <h3>0.1.0-dev.8</h3><p data-t="update8"></p>
 <h3>0.1.0-dev.7</h3><p data-t="update7"></p>
@@ -74,7 +84,7 @@
 </div>
 </section>
 </main>
-<footer><span><span data-t="brand">É Vazio?</span> · Portugal · v0.1.0-dev.11</span><a href="https://github.com/nunobett/evazio" data-t="code"></a></footer>
+<footer><span><span data-t="brand">É Vazio?</span> · Portugal · v0.1.0-dev.12</span><a href="https://github.com/nunobett/evazio" data-t="code"></a></footer>
 <dialog aria-labelledby="how"><h2 id="how" data-t="install"></h2><p data-t="ios"></p><p data-t="android"></p><p data-t="offline"></p><form method="dialog"><button data-t="close"></button></form></dialog>
 <script>
 (function () {

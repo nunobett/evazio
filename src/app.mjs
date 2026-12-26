@@ -45,8 +45,7 @@ function network(){
   $('network').textContent=navigator.onLine?'':t(ready && data?'cached':'disconnected')
 }
 function translate(){
-  document.title=t('brand')
-  document.documentElement.lang=$('lang').value
+  setInstallationLanguage($('lang').value)
   array(document.querySelectorAll('[data-t]')).forEach(el=>el.textContent=t(el.dataset.t))
   network()
 }
