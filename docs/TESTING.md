@@ -9,6 +9,17 @@ service worker simulation checked 13 assets, manifest sizes and cache isolation.
 A separate mock DOM smoke check exercised 24 combinations and the comparison view.
 These checks do not establish browser compatibility or accessibility conformance.
 
+## Accessibility checks — 0.1.0-dev.4
+
+Run `node tests/contrast.mjs` to check the declared solid colours against
+WCAG 2.2 criteria 1.4.3 and 1.4.11 (W3C reference below). Text on green,
+amber and pink measured 11.11:1, 9.24:1 and 8.01:1 respectively. Timeline
+segments against white measured at least 4.04:1. Select borders against
+the page measured 4.32:1. A simulated DOM check at 14:00 UTC on 26 December
+2026 with Europe/Lisbon, mainland daily schedules, both languages and both
+tariffs found all four band classes with text and timestamps. These are
+source-level checks only. See [remaining tests](management/TASKS.md).
+
 ## Release matrix — pending
 
 Record exact OS and browser versions, results and any defects for iOS Safari

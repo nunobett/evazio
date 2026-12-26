@@ -134,8 +134,7 @@ function draw(now=Date.now()){
       list.open=!!opened[index]
       node(list,'summary','',t('list')).id='periods'+index
       spans.forEach((s,i)=>{
-        const row=node(list,'div','row')
-        node(row,'i',s.band)
+        const row=node(list,'div','row '+s.band)
         node(row,'strong','',t(s.band))
         node(row,'time','',(i?'':t('now')+' · ')+stamp(s.start)).dateTime=new Date(s.start).toISOString()
       })

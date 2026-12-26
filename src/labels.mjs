@@ -1,6 +1,7 @@
 export const labels={
   home:['Tarifa','Tariff'],info:['Mais informações','More information'],
   changes:['Novidades','What’s new'],history:['Histórico completo (em inglês)','Full changelog'],
+  update4:['Cada linha do horário apresenta a cor e o nome do período tarifário.','Each schedule row now shows the tariff colour alongside the period name.'],
   update2:['Os horários, as fontes da ERSE e as novidades estão agora neste separador.','This tab now brings together schedules, ERSE sources and recent changes.'],
   update1:['A versão da aplicação passou a estar visível no rodapé.','The footer now shows the app version.'],
   region:['Região','Region'],mainland:['Portugal continental','Mainland Portugal'],azores:['Açores','Azores'],

@@ -18,7 +18,7 @@ These FURPS+ requirements describe expected behaviour. “Must” marks a requir
 
 - **U4** Keep tariff controls and forecasts on the default tab. Put schedules, sources and a concise bilingual change log on a separate keyboard-accessible More information tab.
 
-- **U5** Display the region’s clock and time zone beside the location. Label device time when it differs. Emphasise tariff colours alongside text. Only show the network notice when offline and identify cached schedules when available.
+- **U5** Display the region’s clock and time zone beside the location. Label device time when it differs. Colour the entire background of each period row by tariff and retain its name and start time as text. Only show the network notice when offline and identify cached schedules when available.
 
 ## R — Reliability
 

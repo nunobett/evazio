@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 0.1.0-dev.4 — 26 December 2026
+
+- Applied tariff colours to entire period rows while retaining text labels.
+- Strengthened select borders and added automated palette contrast checks.
+
 ### 0.1.0-dev.3 — 26 December 2026
 
 - Show the regional clock beside the supply location and explain device time when the zones differ.
