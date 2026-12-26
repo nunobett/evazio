@@ -1,6 +1,6 @@
 # É Vazio? requirements
 
-These FURPS+ requirements describe planned behaviour. “Must” marks a requirement and “prefer” marks a preference. The requirements come from the project owner. The countdown also appears in the original [project description](../README.md).
+These FURPS+ requirements describe expected behaviour. “Must” marks a requirement and “prefer” marks a preference. The requirements come from the project owner. The countdown also appears in the original [project description](../README.md).
 
 ## F — Functionality
 
@@ -14,6 +14,8 @@ These FURPS+ requirements describe planned behaviour. “Must” marks a require
 - **U1** Make the current period and next off-peak start the two most prominent items on a simple, visually appealing screen. Use text labels so users can understand both without relying on colour.
 - **U2** Adapt to mobile and desktop screens, orientation changes, browser zoom and adjusted text sizes. Keep both key items and the selection controls readable and usable in both languages.
 
+- **U3** Follow the [WCAG 3 draft and WCAG 2.2 AA test baseline](TESTING.md). Support keyboard use, visible focus, screen readers and reflow. Let users hide the changing countdown.
+
 ## R — Reliability
 
 - **R1** Evaluate the current instant against the schedule’s local time zone. Display times in the browser’s time zone and label it when it differs. A user travelling abroad must see the same active period for the same contract and instant.
@@ -26,7 +28,7 @@ These FURPS+ requirements describe planned behaviour. “Must” marks a require
 
 ## S — Supportability
 
-- **S1** Support multiple browsers. Record the browser and device combinations tested for each release. The target browser versions remain open.
+- **S1** Support multiple browsers. Record the browser and device combinations tested for each release. Target current Safari on iOS, Chrome on Android and desktop Chrome, Edge, Safari and Firefox.
 - **S2** Write all project documentation in British English. Follow FURPS+ throughout the documentation and refer to these identifiers when describing requirements. Use Mermaid or PlantUML for all diagrams embedded in or linked from Markdown.
 - **S3** Make every fact or data item taken from an external website traceable to its source. Cite the publisher, page title, URL, access date and relevant section or table alongside the claim or via a source identifier. Link each sourced schedule to its evidence and record its applicable dates where available.
 

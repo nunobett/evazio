@@ -1,5 +1,3 @@
 # ADR-0002 — Data storage
 
-**Status** Open for discussion.
-
-[Constraint +2](../CONSTRAINTS.md) requires JSON for schedule data. How should the browser remember selections under F3 and handle unavailable storage under R3? No database has been selected or required.
+Adopted for F3, R3 and +2. Keep public schedules in versioned JSON and save selections and countdown visibility in browser local storage. No database or account is required. Preferences are per browser and cannot be guaranteed across devices or installations. When storage fails, keep the controls usable for the current page.

@@ -1,0 +1,164 @@
+import {validate,scenarios,forecast} from './time.mjs'
+import {labels} from './labels.mjs'
+
+const $=id=>document.getElementById(id)
+const keys=['region','tariff','cycle','meter','lang']
+const read=()=>Object.fromEntries(keys.map(k=>[k,$(k).value]))
+const t=k=>labels[k][$('lang').value==='pt-PT'?0:1]
+const prefs='evazio.v1'
+const preferred=(navigator.languages||[navigator.language]).find(l=>/^(pt|en)\b/i.test(l))
+$('lang').value=preferred?.toLowerCase().startsWith('pt')?'pt-PT':'en-GB'
+let explicitLanguage=false, hidden=false, data, ready=false, failed=false, refresh=0, zone, timers=[]
+try {
+  const saved=JSON.parse(localStorage.getItem(prefs)||'{}')
+  for(const key of keys) if([...$(key).options].some(o=>o.value===saved[key])) $(key).value=saved[key]
+  explicitLanguage=!!saved.lang
+  hidden=saved.hidden===true
+} catch { $('storage').hidden=false }
+function save(){
+  try {localStorage.setItem(prefs,JSON.stringify({...read(),lang:explicitLanguage?$('lang').value:undefined,hidden}))}
+  catch { $('storage').hidden=false }
+}
+
+function network(){
+  $('network').textContent=failed?t('unavailable'):ready?t(navigator.onLine?'ready':'cached'):''
+}
+function translate(){
+  document.documentElement.lang=$('lang').value
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
+  network()
+}
+function node(parent,tag,cls='',value=''){
+  const el=document.createElement(tag)
+  el.className=cls
+  el.textContent=value
+  parent.append(el)
+  return el
+}
+const pad=x=>String(x).padStart(2,'0')
+function tick(now){
+  for(const {end,out,btn} of timers){
+    const sec=Math.max(0,Math.ceil((end-now)/1000))
+    out.hidden=hidden
+    out.textContent=t('left')+' '+[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(pad).join(':')
+    btn.textContent=t(hidden?'show':'hide')
+  }
+}
+
+function draw(now=Date.now()){
+  timers=[]
+  const results=$('results')
+  const opened=[...results.querySelectorAll('details')].map(e=>e.open)
+  const focus=results.contains(document.activeElement)?document.activeElement.id:null
+  results.replaceChildren()
+  $('error').textContent=''
+  $('retry').hidden=true
+  try {
+    if(!data)throw Error('Missing schedules')
+    const opts=read()
+    zone=Intl.DateTimeFormat().resolvedOptions().timeZone
+    const supply=data.schedules.find(s=>s.region===opts.region).timeZone
+    const format=options=>new Intl.DateTimeFormat(opts.lang,{hour:'2-digit',minute:'2-digit',...options})
+    const date=format({weekday:'short',day:'numeric',month:'short',timeZoneName:'short'})
+    const time=format({})
+    const stamp=ms=>date.format(ms)
+    $('zone').textContent=t('local')+' · '+zone+(zone===supply?'':' · '+t('supply')+' · '+supply)
+    if(new Date(now).toISOString().slice(0,10)>data.reviewBy) $('zone').textContent+=' · '+t('review')
+    const modes=scenarios(data,opts.region,now,opts.meter)
+    $('change').hidden=modes[0]==='auto'
+    refresh=now+60000-now%60000
+    const announcements=[]
+    modes.forEach((meter,index)=>{
+      const {spans,nextOff}=forecast(data,{...opts,meter},now)
+      const current=spans[0]
+      const name=meter==='auto'?'':t(meter)+' · '
+      const hero=node(results,'section','hero '+current.band)
+      const copy=node(hero,'div','copy')
+      node(copy,'div','eyebrow',name+t('now'))
+      node(copy,'h2','',t(current.band))
+      const endText=(current.changed?t('until'):t('limited'))+' '+stamp(current.end)
+      node(copy,'div','',endText)
+      const timer=node(copy,'div','timer')
+      const out=node(timer,'span')
+      out.setAttribute('role','timer')
+      const btn=node(timer,'button')
+      btn.id='toggle'+index
+      btn.onclick=()=>{hidden=!hidden;save();tick(Date.now())}
+      timers.push({end:current.end,out,btn})
+      const nextLabel=t(current.band==='vazio'?'again':'next')
+      node(copy,'div','',nextLabel)
+      const nextText=nextOff?stamp(nextOff):t('missing')
+      node(copy,'strong','next',nextText)
+      announcements.push([name+t(current.band),endText,nextLabel,nextText].join('. '))
+
+      const panel=node(results,'section','panel')
+      const line=node(panel,'div','line')
+      node(line,'h3','',name+t('day'))
+      const legend=node(line,'div','key')
+      for(const band of new Set(spans.map(s=>s.band))){
+        node(legend,'i',band)
+        node(legend,'span','',t(band))
+      }
+      const horizon=now+86400000
+      const end=Math.min(horizon,spans.at(-1).end||horizon)
+      const graph=node(panel,'div')
+      graph.setAttribute('aria-hidden','true')
+      const strip=node(graph,'div','strip')
+      for(const s of spans) node(strip,'span',s.band).style.flexGrow=Math.min(end,s.end||end)-s.start
+      const axis=node(graph,'div','axis')
+      for(let i=0;i<=4;i++) node(axis,'span','',time.format(now+(end-now)*i/4))
+      if(end<horizon) node(panel,'p','',t('limited')+' · '+stamp(end))
+      const list=node(panel,'details')
+      list.open=!!opened[index]
+      node(list,'summary','',t('list')).id='periods'+index
+      spans.forEach((s,i)=>{
+        const row=node(list,'div','row')
+        node(row,'i',s.band)
+        node(row,'strong','',t(s.band))
+        node(row,'time','',(i?'':t('now')+' · ')+stamp(s.start)).dateTime=new Date(s.start).toISOString()
+      })
+    })
+    tick(now)
+    const message=announcements.join('. ')
+    if($('status').textContent!==message) $('status').textContent=message
+    if(focus) $(focus)?.focus({preventScroll:true})
+  }catch{
+    results.replaceChildren()
+    $('status').textContent=''
+    $('error').textContent=t('error')
+    $('retry').hidden=false
+    refresh=now+60000
+  }
+}
+for(const key of keys) $(key).onchange=()=>{if(key==='lang')explicitLanguage=true;save();translate();draw()}
+$('install').onclick=()=>document.querySelector('dialog').showModal()
+$('retry').onclick=()=>location.reload()
+translate()
+async function start(){
+  try {
+    const response=await fetch('./data/PT/schedules.json')
+    if(!response.ok) throw Error()
+    data=await response.json()
+    validate(data)
+    for(const src of Object.values(data.sources)){
+      const a=node(node($('sources'),'li'),'a','',src.title)
+      if(src.url.startsWith('https://www.erse.pt/')) a.href=src.url
+      a.lang='pt'
+    }
+  }catch{ data=null }
+  draw()
+  setInterval(()=>{
+    if(document.hidden)return
+    const now=Date.now()
+    if(now>=refresh || now<refresh-60000) draw(now)
+    else tick(now)
+  },1000)
+  for(const event of ['pageshow','online','offline']) window.addEventListener(event,()=>{network();draw()})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()})
+}
+start()
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+    .then(()=>navigator.serviceWorker.ready).then(()=>{ready=true;network()})
+    .catch(()=>{failed=true;network()})
+}else{failed=true;network()}

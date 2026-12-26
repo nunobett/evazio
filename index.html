@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103f39">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>É Vazio?</title>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="icon" href="./icon.svg">
+<link rel="apple-touch-icon" href="./apple.png">
+<link rel="stylesheet" href="./src/style.css">
+<script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+<header><h1><img alt="" src="./icon.svg" width="42" height="42">É Vazio?</h1>
+<div class="tools"><select id="lang" aria-label="Idioma / Language"><option value="pt-PT" lang="pt">Português</option><option value="en-GB" lang="en">English</option></select>
+<button id="install" data-t="install">Instalar</button></div></header>
+<main>
+<noscript>Ative o JavaScript para consultar os horários. Enable JavaScript to check tariff periods.</noscript>
+<div class="choices">
+<label><span data-t="region"></span><select id="region"><option value="mainland" data-t="mainland"></option><option value="azores" data-t="azores"></option><option value="madeira">Madeira</option></select></label>
+<label><span data-t="tariff"></span><select id="tariff"><option value="twoPeriod" data-t="two"></option><option value="threePeriod" data-t="three"></option></select></label>
+<label><span data-t="cycle"></span><select id="cycle"><option value="daily" data-t="daily"></option><option value="weekly" data-t="weekly"></option></select></label>
+</div>
+<label id="change" hidden><span data-t="question"></span><select id="meter"><option value="unknown" data-t="unknown"></option><option value="old" data-t="old"></option><option value="new" data-t="new"></option></select></label>
+<p id="storage" hidden data-t="storage"></p>
+<p id="network" role="status"></p>
+<p id="zone"></p>
+<p id="status" role="status" class="sr"></p>
+<div id="results"></div>
+<p id="error" role="alert"></p>
+<button id="retry" hidden data-t="retry"></button>
+<details><summary data-t="about"></summary><p data-t="terms"></p><p data-t="transition"></p>
+<a href="./data/PT/schedules.json" data-t="raw"></a><ul id="sources"></ul></details>
+</main>
+<footer><span>É Vazio? · Portugal</span><a href="https://github.com/nunobett/evazio" data-t="code"></a></footer>
+<dialog aria-labelledby="how"><h2 id="how" data-t="install"></h2><p data-t="ios"></p><p data-t="android"></p><p data-t="offline"></p><form method="dialog"><button data-t="close"></button></form></dialog>
+</body></html>

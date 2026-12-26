@@ -1,19 +1,39 @@
 # É Vazio?
 
-É Vazio? is a planned web app for checking whether electricity is currently off-peak
-(*vazio*) in Portugal. It will show the current tariff period, upcoming periods
-and a live countdown to the next change, helping you plan when to run appliances.
+Check the current electricity tariff period and the next off-peak window in Portugal.
+Open in a browser, choose the supply region, tariff and cycle from your bill, then
+expand the next 24 hours for a text alternative to the chart. The initial example
+is mainland Portugal, two periods and a daily cycle. Check these settings before use.
+The device clock supplies the instant. Your browser's time zone determines the display.
 
-## Requirements and hosting
+## Run locally
 
-The [FURPS+ requirements](docs/REQUIREMENTS.md) describe the planned application.
-The project is at the [requirements stage](docs/management/STATUS.md). Public hosting on
-GitHub Pages is planned. This section will include the publishing steps
-and public URL once the deployment configuration has been agreed.
+From the repository root run `python3 -m http.server 8080 --bind 127.0.0.1`
+and visit http://localhost:8080/. No build step or runtime dependencies are required.
+Opening index.html directly from disk will not load the modules and data.
 
-See the [context](docs/CONTEXT.md), [constraints](docs/CONSTRAINTS.md),
-[glossary](docs/GLOSSARY.md), [architecture](docs/ARCHITECTURE.md),
-[test plan](docs/TESTING.md) and [roadmap](docs/management/ROADMAP.md).
+## Publish on GitHub Pages
+
+1. Confirm the [release checks](docs/TESTING.md). For updates, change the cache
+   release key in sw.js in the same commit as the updated assets or tariff data.
+2. On GitHub, open the repository's **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select **main**, choose **/ (root)** and save. This makes the site public.
+5. Check the Pages deployment in Actions. Once successful, open
+   https://nunobett.github.io/evazio/ over HTTPS. Confirm that the schedule,
+   manifest and service worker load under /evazio/ and reload offline.
+   The address is the intended destination. Deployment is unverified.
+
+## Install optionally
+
+- iPhone or iPad in Safari — Share → Add to Home Screen. Enable Open as Web App if offered.
+- Android in Chrome — open the menu and choose Add to Home screen or Install app.
+- Open online first and wait for the offline-ready message. Keep the site data
+  to retain offline access. After updates, close all app windows and tabs and
+  reopen online to allow the new cache to take over.
+
+See [requirements](docs/REQUIREMENTS.md), [status](docs/management/STATUS.md),
+[technical references](docs/TESTING.md) and [architecture](docs/ARCHITECTURE.md).
 
 ## Electricity schedules
 

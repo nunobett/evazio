@@ -1,6 +1,23 @@
-# Architecture
+# Browser application
 
-No implementation design has been adopted. The [constraints](CONSTRAINTS.md) define the technology and data boundaries. The following questions remain open.
+```mermaid
+flowchart TD
+  A[Regional JSON] --> B[Schedule engine]
+  C[Device instant] --> B
+  D[Supply and tariff choices] --> B
+  B --> E[Localised forecast]
+  F[Language and display time zone] --> E
+  G[Service worker cache] --> A
+```
 
-- [ADR-0001 — Application structure](decisions/ADR-0001-architecture.md)
-- [ADR-0002 — Data storage](decisions/ADR-0002-database.md)
+[ADR-0001](decisions/ADR-0001-architecture.md) covers the static shell and
+[ADR-0002](decisions/ADR-0002-database.md) covers persistence.
+
+The engine looks up each instant in the supply zone. Portuguese seasonal
+profiles use standard offsets of zero hours for Lisbon and Madeira and
+minus one hour for the Azores. Weekly island profiles use calendar months.
+The forecast walks absolute quarter-hours, the finest boundary in the
+validated [dataset](SCHEDULES.md), combining equal adjacent tariff bands.
+Review offset assumptions and sampling resolution before adding a country.
+Forecasts stop at unsupported validity boundaries. The interface refreshes
+each minute and after resuming. Countdown ticks do not enter the status region.
