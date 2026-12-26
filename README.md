@@ -15,6 +15,10 @@ See the [context](docs/CONTEXT.md), [constraints](docs/CONSTRAINTS.md),
 [glossary](docs/GLOSSARY.md), [architecture](docs/ARCHITECTURE.md),
 [test plan](docs/TESTING.md) and [roadmap](docs/management/ROADMAP.md).
 
+## Electricity schedules
+
+[Portuguese BTN data](data/PT/schedules.json) covers mainland Portugal, the Azores and Madeira. See [validity and source notes](docs/SCHEDULES.md) for the 2027 transition.
+
 ## Licences
 
 See the [licence guide](LICENSE.md) for the scope of each licence.

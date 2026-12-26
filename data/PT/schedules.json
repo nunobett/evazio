@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "PT",
+  "country": "Portugal",
+  "supply": "BTN",
+  "coverageFrom": "2026-01-01",
+  "reviewBy": "2027-12-31",
+  "sources": {
+    "annual26": {
+      "publisher": "ERSE",
+      "title": "Estrutura tarifária do setor elétrico em 2026",
+      "url": "https://www.erse.pt/media/lipjxgih/estrutura-tarif%C3%A1ria-se-2026.pdf",
+      "sections": "Tables 5-7, 5-9, 5-12, 5-14, 5-15 and 5-17",
+      "accessedOn": "2026-12-26"
+    },
+    "annual27": {
+      "publisher": "ERSE",
+      "title": "Diretiva n.º 7/2026 — Tarifas e preços para a energia elétrica em 2027",
+      "url": "https://www.erse.pt/media/lmrpbrm5/diretiva-erse-7-2026-tep-se-2027.pdf",
+      "sections": "Articles 45–47",
+      "accessedOn": "2026-12-26"
+    },
+    "change": {
+      "publisher": "ERSE",
+      "title": "Diretiva n.º 3/2026",
+      "url": "https://www.erse.pt/media/3hanbooq/diretiva-n%C2%BA-3_2026-19-de-agosto-aprova-os-per%C3%ADodos-hor%C3%A1rios.pdf",
+      "sections": "Articles 2(4, 7–10) and 3(2–3)",
+      "accessedOn": "2026-12-26"
+    },
+    "correction": {
+      "publisher": "ERSE",
+      "title": "Declaração de Retificação n.º 889/2026/2",
+      "url": "https://www.erse.pt/media/wxjme3wb/dr-889_2026_2-periodos-hor%C3%A1rios.pdf",
+      "sections": "Corrected reporting provisions, paragraph 6 on multi-year contracts",
+      "accessedOn": "2026-12-26"
+    },
+    "overview": {
+      "publisher": "ERSE",
+      "title": "Períodos horários",
+      "url": "https://www.erse.pt/simuladores/periodos-horarios/",
+      "sections": "Implementation dates for BTN",
+      "accessedOn": "2026-12-26"
+    }
+  },
+  "tariffMappings": {
+    "twoPeriod": {
+      "offPeak": "vazio",
+      "shoulder": "fora_de_vazio",
+      "peak": "fora_de_vazio"
+    },
+    "threePeriod": {
+      "offPeak": "vazio",
+      "shoulder": "cheias",
+      "peak": "ponta"
+    }
+  },
+  "transition": {
+    "id": "PT-mainland-2027",
+    "region": "mainland",
+    "earliestDate": "2027-07-01",
+    "deadlineInclusive": "2027-12-31",
+    "event": "meterReconfiguration",
+    "unknownDuringWindow": "requireConfirmation",
+    "sources": [
+      "change",
+      "annual27",
+      "overview",
+      "correction"
+    ]
+  },
+  "schedules": [
+    {
+      "id": "PT-mainland-2026-01-01",
+      "region": "mainland",
+      "timeZone": "Europe/Lisbon",
+      "validity": {
+        "validFrom": "2026-01-01",
+        "validUntilExclusive": {
+          "event": "PT-mainland-2027"
+        }
+      },
+      "evidence": {
+        "annual26": "Daily 5-9, weekly 5-7",
+        "annual27": "Article 45",
+        "change": "Article 3"
+      },
+      "daily": {
+        "winter": {
+          "all": [
+            {"start": "00:00", "end": "08:00", "band": "offPeak"},
+            {"start": "08:00", "end": "09:00", "band": "shoulder"},
+            {"start": "09:00", "end": "10:30", "band": "peak"},
+            {"start": "10:30", "end": "18:00", "band": "shoulder"},
+            {"start": "18:00", "end": "20:30", "band": "peak"},
+            {"start": "20:30", "end": "22:00", "band": "shoulder"},
+            {"start": "22:00", "end": "24:00", "band": "offPeak"}
+          ]
+        },
+        "summer": {
+          "all": [
+            {"start": "00:00", "end": "08:00", "band": "offPeak"},
+            {"start": "08:00", "end": "10:30", "band": "shoulder"},
+            {"start": "10:30", "end": "13:00", "band": "peak"},
+            {"start": "13:00", "end": "19:30", "band": "shoulder"},
+            {"start": "19:30", "end": "21:00", "band": "peak"},
+            {"start": "21:00", "end": "22:00", "band": "shoulder"},
+            {"start": "22:00", "end": "24:00", "band": "offPeak"}
+          ]
+        }
+      },
+      "weekly": {
+        "winter": {
+          "mondayToFriday": [
+            {"start": "00:00", "end": "07:00", "band": "offPeak"},
+            {"start": "07:00", "end": "09:30", "band": "shoulder"},
+            {"start": "09:30", "end": "12:00", "band": "peak"},
+            {"start": "12:00", "end": "18:30", "band": "shoulder"},
+            {"start": "18:30", "end": "21:00", "band": "peak"},
+            {"start": "21:00", "end": "24:00", "band": "shoulder"}
+          ],
+          "saturday": [
+            {"start": "00:00", "end": "09:30", "band": "offPeak"},
+            {"start": "09:30", "end": "13:00", "band": "shoulder"},
+            {"start": "13:00", "end": "18:30", "band": "offPeak"},
+            {"start": "18:30", "end": "22:00", "band": "shoulder"},
+            {"start": "22:00", "end": "24:00", "band": "offPeak"}
+          ],
+          "sunday": [
+            {"start": "00:00", "end": "24:00", "band": "offPeak"}
+          ]
+        },
+        "summer": {
+          "mondayToFriday": [
+            {"start": "00:00", "end": "07:00", "band": "offPeak"},
+            {"start": "07:00", "end": "09:15", "band": "shoulder"},
+            {"start": "09:15", "end": "12:15", "band": "peak"},
+            {"start": "12:15", "end": "24:00", "band": "shoulder"}
+          ],
+          "saturday": [
+            {"start": "00:00", "end": "09:00", "band": "offPeak"},
+            {"start": "09:00", "end": "14:00", "band": "shoulder"},
+            {"start": "14:00", "end": "20:00", "band": "offPeak"},
+            {"start": "20:00", "end": "22:00", "band": "shoulder"},
+            {"start": "22:00", "end": "24:00", "band": "offPeak"}
+          ],
+          "sunday": [
+            {"start": "00:00", "end": "24:00", "band": "offPeak"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "PT-mainland-2027-revised",
+      "region": "mainland",
+      "timeZone": "Europe/Lisbon",
+      "validity": {
+        "validFrom": {
+          "event": "PT-mainland-2027"
+        },
+        "validUntilExclusive": null
+      },
+      "evidence": {
+        "change": "Article 2(4) weekly, 2(7) daily, 2(8–10) bands and holidays, Article 3 rollout",
+        "annual27": "Article 45"
+      },
+      "daily": {
+        "allYear": {
+          "all": [
+            {"start": "00:00", "end": "08:30", "band": "offPeak"},
+            {"start": "08:30", "end": "17:30", "band": "shoulder"},
+            {"start": "17:30", "end": "21:30", "band": "peak"},
+            {"start": "21:30", "end": "22:30", "band": "shoulder"},
+            {"start": "22:30", "end": "24:00", "band": "offPeak"}
+          ]
+        }
+      },
+      "weekly": {
+        "winter": {
+          "mondayToFriday": [
+            {"start": "00:00", "end": "00:30", "band": "shoulder"},
+            {"start": "00:30", "end": "07:30", "band": "offPeak"},
+            {"start": "07:30", "end": "17:00", "band": "shoulder"},
+            {"start": "17:00", "end": "22:00", "band": "peak"},
+            {"start": "22:00", "end": "24:00", "band": "shoulder"}
+          ],
+          "saturday": [
+            {"start": "00:00", "end": "17:00", "band": "offPeak"},
+            {"start": "17:00", "end": "24:00", "band": "shoulder"}
+          ],
+          "sunday": [
+            {"start": "00:00", "end": "24:00", "band": "offPeak"}
+          ]
+        },
+        "summer": {
+          "mondayToFriday": [
+            {"start": "00:00", "end": "00:30", "band": "shoulder"},
+            {"start": "00:30", "end": "07:30", "band": "offPeak"},
+            {"start": "07:30", "end": "19:30", "band": "shoulder"},
+            {"start": "19:30", "end": "22:30", "band": "peak"},
+            {"start": "22:30", "end": "24:00", "band": "shoulder"}
+          ],
+          "saturday": [
+            {"start": "00:00", "end": "17:00", "band": "offPeak"},
+            {"start": "17:00", "end": "24:00", "band": "shoulder"}
+          ],
+          "sunday": [
+            {"start": "00:00", "end": "24:00", "band": "offPeak"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "PT-azores-2026-01-01",
+      "region": "azores",
+      "timeZone": "Atlantic/Azores",
+      "validity": {
+        "validFrom": "2026-01-01",
+        "validUntilExclusive": "2027-01-01"
+      },
+      "evidence": {
+        "annual26": "Daily 5-12, weekly 5-14"
+      },
+      "daily": {
+        "winter": {
+          "all": [
+            {"start": "00:00", "end": "08:00", "band": "offPeak"},
+            {"start": "08:00", "end": "09:30", "band": "shoulder"},
+            {"start": "09:30", "end": "11:00", "band": "peak"},
+            {"start": "11:00", "end": "17:30", "band": "shoulder"},
+            {"start": "17:30", "end": "20:00", "band": "peak"},
+            {"start": "20:00", "end": "22:00", "band": "shoulder"},
+            {"start": "22:00", "end": "24:00", "band": "offPeak"}
+          ]
+        },
+        "summer": {
+          "all": [
+            {"start": "00:00", "end": "08:00", "band": "offPeak"},
+            {"start": "08:00", "end": "09:00", "band": "shoulder"},
+            {"start": "09:00", "end": "11:30", "band": "peak"},
+            {"start": "11:30", "end": "19:30", "band": "shoulder"},
+            {"start": "19:30", "end": "21:00", "band": "peak"},
+            {"start": "21:00", "end": "22:00", "band": "shoulder"},
+            {"start": "22:00", "end": "24:00", "band": "offPeak"}
+          ]
+        }
+      },
+      "weekly": {
+        "juneToOctober": {
+          "mondayToFriday": [
+            {"start": "00:00", "end": "07:00", "band": "offPeak"},
+            {"start": "07:00", "end": "10:30", "band": "shoulder"},
+            {"start": "10:30", "end": "15:30", "band": "peak"},
+            {"start": "15:30", "end": "24:00", "band": "shoulder"}
+          ],
+          "saturday": [
+            {"start": "00:00", "end": "11:00", "band": "offPeak"},
+            {"start": "11:00", "end": "14:30", "band": "shoulder"},
+            {"start": "14:30", "end": "19:30", "band": "offPeak"},
+            {"start": "19:30", "end": "23:00", "band": "shoulder"},
+            {"start": "23:00", "end": "24:00", "band": "offPeak"}
+          ],
+          "sunday": [
+            {"start": "00:00", "end": "24:00", "band": "offPeak"}
+          ]
+        },
+        "novemberToMay": {
+          "mondayToFriday": [
+            {"start": "00:00", "end": "07:00", "band": "offPeak"},
+            {"start": "07:00", "end": "18:30", "band": "shoulder"},
+            {"start": "18:30", "end": "21:30", "band": "peak"},
+            {"start": "21:30", "end": "24:00", "band": "shoulder"}
+          ],
+          "saturday": [
+            {"start": "00:00", "end": "11:30", "band": "offPeak"},
+            {"start": "11:30", "end": "13:30", "band": "shoulder"},
+            {"start": "13:30", "end": "18:00", "band": "offPeak"},
+            {"start": "18:00", "end": "23:00", "band": "shoulder"},
+            {"start": "23:00", "end": "24:00", "band": "offPeak"}
+          ],
+          "sunday": [
+            {"start": "00:00", "end": "24:00", "band": "offPeak"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "PT-madeira-2026-01-01",
+      "region": "madeira",
+      "timeZone": "Atlantic/Madeira",
+      "validity": {
+        "validFrom": "2026-01-01",
+        "validUntilExclusive": "2027-01-01"
+      },
+      "evidence": {
+        "annual26": "Daily 5-15, weekly 5-17"
+      },
+      "daily": {
+        "winter": {
+          "all": [
+            {"start": "00:00", "end": "09:00", "band": "offPeak"},
+            {"start": "09:00", "end": "10:30", "band": "shoulder"},
+            {"start": "10:30", "end": "12:00", "band": "peak"},
+            {"start": "12:00", "end": "18:30", "band": "shoulder"},
+            {"start": "18:30", "end": "21:00", "band": "peak"},
+            {"start": "21:00", "end": "23:00", "band": "shoulder"},
+            {"start": "23:00", "end": "24:00", "band": "offPeak"}
+          ]
+        },
+        "summer": {
+          "all": [
+            {"start": "00:00", "end": "09:00", "band": "offPeak"},
+            {"start": "09:00", "end": "10:30", "band": "shoulder"},
+            {"start": "10:30", "end": "13:00", "band": "peak"},
+            {"start": "13:00", "end": "20:30", "band": "shoulder"},
+            {"start": "20:30", "end": "22:00", "band": "peak"},
+            {"start": "22:00", "end": "23:00", "band": "shoulder"},
+            {"start": "23:00", "end": "24:00", "band": "offPeak"}
+          ]
+        }
+      },
+      "weekly": {
+        "juneToOctober": {
+          "mondayToFriday": [
+            {"start": "00:00", "end": "07:00", "band": "offPeak"},
+            {"start": "07:00", "end": "11:00", "band": "shoulder"},
+            {"start": "11:00", "end": "14:00", "band": "peak"},
+            {"start": "14:00", "end": "20:00", "band": "shoulder"},
+            {"start": "20:00", "end": "22:00", "band": "peak"},
+            {"start": "22:00", "end": "24:00", "band": "shoulder"}
+          ],
+          "saturday": [
+            {"start": "00:00", "end": "11:00", "band": "offPeak"},
+            {"start": "11:00", "end": "14:30", "band": "shoulder"},
+            {"start": "14:30", "end": "19:30", "band": "offPeak"},
+            {"start": "19:30", "end": "23:00", "band": "shoulder"},
+            {"start": "23:00", "end": "24:00", "band": "offPeak"}
+          ],
+          "sunday": [
+            {"start": "00:00", "end": "24:00", "band": "offPeak"}
+          ]
+        },
+        "novemberToMay": {
+          "mondayToFriday": [
+            {"start": "00:00", "end": "07:00", "band": "offPeak"},
+            {"start": "07:00", "end": "19:00", "band": "shoulder"},
+            {"start": "19:00", "end": "22:00", "band": "peak"},
+            {"start": "22:00", "end": "24:00", "band": "shoulder"}
+          ],
+          "saturday": [
+            {"start": "00:00", "end": "11:30", "band": "offPeak"},
+            {"start": "11:30", "end": "14:00", "band": "shoulder"},
+            {"start": "14:00", "end": "18:00", "band": "offPeak"},
+            {"start": "18:00", "end": "22:30", "band": "shoulder"},
+            {"start": "22:30", "end": "24:00", "band": "offPeak"}
+          ],
+          "sunday": [
+            {"start": "00:00", "end": "24:00", "band": "offPeak"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "PT-azores-2027-01-01",
+      "region": "azores",
+      "timeZone": "Atlantic/Azores",
+      "validity": {
+        "validFrom": "2027-01-01",
+        "validUntilExclusive": "2028-01-01"
+      },
+      "evidence": {
+        "annual27": "Article 46(2–7)"
+      },
+      "daily": {
+        "winter": {
+          "all": [
+            {"start": "00:00", "end": "08:00", "band": "offPeak"},
+            {"start": "08:00", "end": "09:30", "band": "shoulder"},
+            {"start": "09:30", "end": "11:00", "band": "peak"},
+            {"start": "11:00", "end": "17:30", "band": "shoulder"},
+            {"start": "17:30", "end": "20:00", "band": "peak"},
+            {"start": "20:00", "end": "22:00", "band": "shoulder"},
+            {"start": "22:00", "end": "24:00", "band": "offPeak"}
+          ]
+        },
+        "summer": {
+          "all": [
+            {"start": "00:00", "end": "08:00", "band": "offPeak"},
+            {"start": "08:00", "end": "09:00", "band": "shoulder"},
+            {"start": "09:00", "end": "11:30", "band": "peak"},
+            {"start": "11:30", "end": "19:30", "band": "shoulder"},
+            {"start": "19:30", "end": "21:00", "band": "peak"},
+            {"start": "21:00", "end": "22:00", "band": "shoulder"},
+            {"start": "22:00", "end": "24:00", "band": "offPeak"}
+          ]
+        }
+      },
+      "weekly": {
+        "juneToOctober": {
+          "mondayToFriday": [
+            {"start": "00:00", "end": "07:00", "band": "offPeak"},
+            {"start": "07:00", "end": "10:30", "band": "shoulder"},
+            {"start": "10:30", "end": "15:30", "band": "peak"},
+            {"start": "15:30", "end": "24:00", "band": "shoulder"}
+          ],
+          "saturday": [
+            {"start": "00:00", "end": "11:00", "band": "offPeak"},
+            {"start": "11:00", "end": "14:30", "band": "shoulder"},
+            {"start": "14:30", "end": "19:30", "band": "offPeak"},
+            {"start": "19:30", "end": "23:00", "band": "shoulder"},
+            {"start": "23:00", "end": "24:00", "band": "offPeak"}
+          ],
+          "sunday": [
+            {"start": "00:00", "end": "24:00", "band": "offPeak"}
+          ]
+        },
+        "novemberToMay": {
+          "mondayToFriday": [
+            {"start": "00:00", "end": "07:00", "band": "offPeak"},
+            {"start": "07:00", "end": "18:30", "band": "shoulder"},
+            {"start": "18:30", "end": "21:30", "band": "peak"},
+            {"start": "21:30", "end": "24:00", "band": "shoulder"}
+          ],
+          "saturday": [
+            {"start": "00:00", "end": "11:30", "band": "offPeak"},
+            {"start": "11:30", "end": "13:30", "band": "shoulder"},
+            {"start": "13:30", "end": "18:00", "band": "offPeak"},
+            {"start": "18:00", "end": "23:00", "band": "shoulder"},
+            {"start": "23:00", "end": "24:00", "band": "offPeak"}
+          ],
+          "sunday": [
+            {"start": "00:00", "end": "24:00", "band": "offPeak"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "PT-madeira-2027-01-01",
+      "region": "madeira",
+      "timeZone": "Atlantic/Madeira",
+      "validity": {
+        "validFrom": "2027-01-01",
+        "validUntilExclusive": "2028-01-01"
+      },
+      "evidence": {
+        "annual27": "Article 47(2–7)"
+      },
+      "daily": {
+        "winter": {
+          "all": [
+            {"start": "00:00", "end": "09:00", "band": "offPeak"},
+            {"start": "09:00", "end": "10:30", "band": "shoulder"},
+            {"start": "10:30", "end": "12:00", "band": "peak"},
+            {"start": "12:00", "end": "18:30", "band": "shoulder"},
+            {"start": "18:30", "end": "21:00", "band": "peak"},
+            {"start": "21:00", "end": "23:00", "band": "shoulder"},
+            {"start": "23:00", "end": "24:00", "band": "offPeak"}
+          ]
+        },
+        "summer": {
+          "all": [
+            {"start": "00:00", "end": "09:00", "band": "offPeak"},
+            {"start": "09:00", "end": "10:30", "band": "shoulder"},
+            {"start": "10:30", "end": "13:00", "band": "peak"},
+            {"start": "13:00", "end": "20:30", "band": "shoulder"},
+            {"start": "20:30", "end": "22:00", "band": "peak"},
+            {"start": "22:00", "end": "23:00", "band": "shoulder"},
+            {"start": "23:00", "end": "24:00", "band": "offPeak"}
+          ]
+        }
+      },
+      "weekly": {
+        "juneToOctober": {
+          "mondayToFriday": [
+            {"start": "00:00", "end": "07:00", "band": "offPeak"},
+            {"start": "07:00", "end": "11:00", "band": "shoulder"},
+            {"start": "11:00", "end": "14:00", "band": "peak"},
+            {"start": "14:00", "end": "20:00", "band": "shoulder"},
+            {"start": "20:00", "end": "22:00", "band": "peak"},
+            {"start": "22:00", "end": "24:00", "band": "shoulder"}
+          ],
+          "saturday": [
+            {"start": "00:00", "end": "11:00", "band": "offPeak"},
+            {"start": "11:00", "end": "14:30", "band": "shoulder"},
+            {"start": "14:30", "end": "19:30", "band": "offPeak"},
+            {"start": "19:30", "end": "23:00", "band": "shoulder"},
+            {"start": "23:00", "end": "24:00", "band": "offPeak"}
+          ],
+          "sunday": [
+            {"start": "00:00", "end": "24:00", "band": "offPeak"}
+          ]
+        },
+        "novemberToMay": {
+          "mondayToFriday": [
+            {"start": "00:00", "end": "07:00", "band": "offPeak"},
+            {"start": "07:00", "end": "19:00", "band": "shoulder"},
+            {"start": "19:00", "end": "22:00", "band": "peak"},
+            {"start": "22:00", "end": "24:00", "band": "shoulder"}
+          ],
+          "saturday": [
+            {"start": "00:00", "end": "11:30", "band": "offPeak"},
+            {"start": "11:30", "end": "14:00", "band": "shoulder"},
+            {"start": "14:00", "end": "18:00", "band": "offPeak"},
+            {"start": "18:00", "end": "22:30", "band": "shoulder"},
+            {"start": "22:30", "end": "24:00", "band": "offPeak"}
+          ],
+          "sunday": [
+            {"start": "00:00", "end": "24:00", "band": "offPeak"}
+          ]
+        }
+      }
+    }
+  ]
+}
