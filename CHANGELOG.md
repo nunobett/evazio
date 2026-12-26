@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 0.1.0-dev.7 — 26 December 2026
+
+- Display WattNow in English and É Vazio? in Portuguese. Suggest localised names for new Home Screen installations.
+
 ### 0.1.0-dev.6 — 26 December 2026
 
 - Switched to saturated traffic-light colours with contrasting labels and timeline separators.

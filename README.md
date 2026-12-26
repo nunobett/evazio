@@ -1,4 +1,4 @@
-# É Vazio?
+# É Vazio? / WattNow
 
 Check the current electricity tariff period and the next off-peak window in Portugal.
 Open in a browser, choose the supply region, tariff and cycle from your bill, then
@@ -28,6 +28,10 @@ Opening index.html directly from disk will not load the modules and data.
    https://nunobett.github.io/evazio/ over HTTPS. Confirm that the schedule,
    manifest and service worker load under /evazio/ and reload offline.
    The address is the intended destination. Deployment is unverified.
+
+## Installation names
+
+The interface follows the selected language. New installations use the first supported browser language, with English as the fallback. The launcher may retain an existing name. Both names share one application ID and the same schedules.
 
 ## Install optionally
 

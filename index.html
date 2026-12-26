@@ -6,19 +6,32 @@
 <meta name="theme-color" content="#103f39">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>É Vazio?</title>
-<link rel="manifest" href="./app.webmanifest">
+<meta name="apple-mobile-web-app-title" content="É Vazio?">
+<script>
+  // Set installation metadata before the browser fetches the manifest.
+  const preferred = (navigator.languages?.length ? navigator.languages : [navigator.language])
+    .find(language => /^(pt|en)\b/i.test(language))
+  const portuguese = preferred?.toLowerCase().startsWith('pt')
+  document.documentElement.lang = portuguese ? 'pt-PT' : 'en-GB'
+  document.title = portuguese ? 'É Vazio?' : 'WattNow'
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').content = document.title
+  const manifest = document.createElement('link')
+  manifest.rel = 'manifest'
+  manifest.href = portuguese ? './app.webmanifest' : './app.en.webmanifest'
+  document.head.append(manifest)
+</script>
 <link rel="icon" href="./icon.svg">
 <link rel="apple-touch-icon" href="./apple.png">
 <link rel="stylesheet" href="./src/style.css">
 <script type="module" src="./src/app.mjs"></script>
 </head>
 <body>
-<header><h1><img alt="" src="./icon.svg" width="42" height="42">É Vazio?</h1>
+<header><h1><img alt="" src="./icon.svg" width="42" height="42"><span id="brand" data-t="brand">É Vazio?</span></h1>
 <div class="tools"><select id="lang" aria-label="Idioma / Language"><option value="pt-PT" lang="pt">Português</option><option value="en-GB" lang="en">English</option></select>
 <button id="install" data-t="install">Instalar</button></div></header>
 <main>
 <noscript>Ative o JavaScript para consultar os horários. Enable JavaScript to check tariff periods.</noscript>
-<div role="tablist" aria-label="É Vazio?" class="tabs">
+<div role="tablist" aria-labelledby="brand" class="tabs">
 <button role="tab" id="homeTab" aria-selected="true" aria-controls="home" data-t="home">Tarifa</button>
 <button role="tab" id="infoTab" aria-selected="false" aria-controls="info" tabindex="-1" data-t="info">Mais informações</button>
 </div>
@@ -42,6 +55,7 @@
 <a href="./data/PT/schedules.json" data-t="raw"></a><ul id="sources"></ul></div>
 <div class="panel">
 <h2 data-t="changes"></h2>
+<h3>0.1.0-dev.7</h3><p data-t="update7"></p>
 <h3>0.1.0-dev.6</h3><p data-t="update6"></p>
 <h3>0.1.0-dev.5</h3><p data-t="update5"></p>
 <h3>0.1.0-dev.4</h3><p data-t="update4"></p>
@@ -52,6 +66,6 @@
 </div>
 </section>
 </main>
-<footer><span>É Vazio? · Portugal · v0.1.0-dev.6</span><a href="https://github.com/nunobett/evazio" data-t="code"></a></footer>
+<footer><span><span data-t="brand">É Vazio?</span> · Portugal · v0.1.0-dev.7</span><a href="https://github.com/nunobett/evazio" data-t="code"></a></footer>
 <dialog aria-labelledby="how"><h2 id="how" data-t="install"></h2><p data-t="ios"></p><p data-t="android"></p><p data-t="offline"></p><form method="dialog"><button data-t="close"></button></form></dialog>
 </body></html>

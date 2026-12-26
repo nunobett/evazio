@@ -9,6 +9,8 @@ These FURPS+ requirements describe expected behaviour. “Must” marks a requir
 - **F3** Remember both selections across visits in the same browser. Let users change either selection and apply the new combination immediately.
 - **F4** Support at least Portuguese (Portugal) and British English. Detect the browser’s preferred languages, current time and time zone. Use the best supported language and format dates and times according to browser preferences.
 
+- **F5** Display WattNow in English and É Vazio? in Portuguese, including the browser title and accessible navigation name. Suggest a Home Screen name based on the preferred browser language independently of manual interface changes.
+
 ## U — Usability
 
 - **U1** Make the current period and next off-peak start the two most prominent items on a simple, visually appealing screen. Use text labels so users can understand both without relying on colour.

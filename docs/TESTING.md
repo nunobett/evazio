@@ -30,6 +30,14 @@ the page measured 4.32:1. A simulated DOM check at 14:00 UTC on 26 December
 tariffs found all four band classes with text and timestamps. These are
 source-level checks only. See [remaining tests](management/TASKS.md).
 
+## Localised names (F5)
+
+Run `node tests/names.mjs` to check the metadata selection and shared identity.
+Verify new installations on iOS Safari and Android Chrome with English and
+Portuguese preferences. Check the proposed name and installed label separately.
+Switch the interface language and verify the title, header, tab group and footer.
+Reference — MDN, [Localize an app manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/How_to/Localize_an_app_manifest), localisable members and language fallback, accessed 26 December 2026.
+
 ## Release matrix — pending
 
 Record exact OS and browser versions, results and any defects for iOS Safari

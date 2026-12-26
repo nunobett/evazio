@@ -1,0 +1,31 @@
+{
+  "name": "WattNow",
+  "short_name": "WattNow",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f6ef",
+  "theme_color": "#103f39",
+  "icons": [
+    {
+      "src": "./192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "lang": "en-GB",
+  "name_localized": {
+    "en": "WattNow",
+    "pt": "É Vazio?"
+  },
+  "short_name_localized": {
+    "en": "WattNow",
+    "pt": "É Vazio?"
+  }
+}

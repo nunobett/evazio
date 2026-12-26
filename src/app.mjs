@@ -26,8 +26,7 @@ for(const [index,tab] of tabs.entries()){
   }
 }
 const prefs='evazio.v1'
-const preferred=(navigator.languages||[navigator.language]).find(l=>/^(pt|en)\b/i.test(l))
-$('lang').value=preferred?.toLowerCase().startsWith('pt')?'pt-PT':'en-GB'
+$('lang').value=document.documentElement.lang
 let explicitLanguage=false, hidden=false, data, ready=false, refresh=0, zone, timers=[]
 try {
   const saved=JSON.parse(localStorage.getItem(prefs)||'{}')
@@ -44,6 +43,7 @@ function network(){
   $('network').textContent=navigator.onLine?'':t(ready && data?'cached':'disconnected')
 }
 function translate(){
+  document.title=t('brand')
   document.documentElement.lang=$('lang').value
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
   network()
