@@ -11,7 +11,7 @@ for(const [languages,expected] of [
 ]){
   let link
   const meta={}
-  const document={documentElement:{},querySelector:()=>meta,createElement:()=>({}),head:{append:item=>link=item}}
+  const document={documentElement:{},querySelector:()=>meta,createElement:()=>({}),head:{appendChild:item=>link=item}}
   vm.runInNewContext(script,{document,navigator:{languages,language:'en-GB'}})
   const app=JSON.parse(readFileSync(link.href))
   assert.equal(link.rel,'manifest')

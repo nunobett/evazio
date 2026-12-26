@@ -11,3 +11,7 @@ Public deployment has not been enabled by this change. Complete the
 Development builds follow [SemVer](../VERSIONING.md). See [VERSION](../../VERSION) for the current identifier.
 
 The More information tab now holds schedule references and recent changes (U4).
+
+## 26 December 2026 — S4
+
+Both browser paths passed Chromium checks. EdgeHTML 14 device validation is outstanding.

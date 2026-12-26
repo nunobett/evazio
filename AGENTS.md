@@ -30,4 +30,4 @@ before finishing. Leave unrelated files alone.
 
 Follow [Semantic Versioning](docs/VERSIONING.md). For changes to cached
 files, update VERSION, the footer, the service worker cache key and the
-change log together. Run both Node test suites before committing.
+change log together. Run all Node tests before committing. After changing application modules, regenerate the classic script and check it as described in README.md.

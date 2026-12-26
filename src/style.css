@@ -100,3 +100,23 @@ button,select{padding:.45rem}
 select{border-color:#61796f}
 
 @media(max-width:40rem){.hero{background-size:11rem auto}}
+
+/* S4. Solid colours and block flow for engines without grid or variables. */
+.basic body{padding:0 1rem 2rem}
+.basic h2{font-size:2rem}
+.basic .choices,.basic .row,.basic .line,.basic .timer{display:block}
+.basic label,.basic .key,.basic .panel h3{margin:.65rem 0}
+.basic .tools select,.basic .timer button,.basic .key i,.basic .row time{margin-left:.5rem}
+.basic .key i{margin-right:.4rem}
+.basic .panel,.basic .hero{border:1px solid #61796f}
+.basic .hero{background:#103f39}
+.basic .hero:before,.basic .eyebrow:before{display:none}
+.basic .copy{max-width:100%}
+.basic .vazio h2,.basic .row.vazio,.basic .key .vazio,.basic .strip .vazio{background:#15803d;color:white}
+.basic .cheias h2,.basic .row.cheias,.basic .key .cheias,.basic .strip .cheias{background:#facc15;color:black}
+.basic .ponta h2,.basic .row.ponta,.basic .key .ponta,.basic .strip .ponta,
+.basic .fora_de_vazio h2,.basic .row.fora_de_vazio,.basic .key .fora_de_vazio,.basic .strip .fora_de_vazio{background:#dc2626;color:white}
+.basic :focus{outline:3px solid #1638ce}
+.basic .hero :focus{outline-color:white}
+.basic .sr{clip:rect(0,0,0,0)}
+.basic .row time{display:inline-block}

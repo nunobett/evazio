@@ -21,3 +21,10 @@ validated [dataset](SCHEDULES.md), combining equal adjacent tariff bands.
 Review offset assumptions and sampling resolution before adding a country.
 Forecasts stop at unsupported validity boundaries. The interface refreshes
 each minute and after resuming. Countdown ticks do not enter the status region.
+
+## S4 — Progressive enhancement
+
+The startup check selects one script per page. The classic script is
+generated from the same three modules as the modern app. Both use the
+same JSON request and storage key. Only the modern path registers the worker.
+[ADR-0003](decisions/ADR-0003-compatibility.md) records the trade-off.

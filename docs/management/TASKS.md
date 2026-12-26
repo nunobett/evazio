@@ -14,3 +14,5 @@ Open checks, not confirmed failures. Record results in [Testing](../TESTING.md).
 - [ ] Test VoiceOver on iOS, TalkBack on Android and a desktop screen reader. Verify period/time associations, tab names, language changes and status announcements. Ensure countdown ticks are silent and users can hide them (1.3.1, 2.2.2, 3.1.2, 4.1.2, 4.1.3).
 - [ ] Inspect rendered contrast including the illustration, focus rings, forced colours and timeline. Verify the text list conveys the same changes without colour (1.4.1, 1.4.3, 1.4.11).
 - [ ] Check both orientations, 320 CSS pixels, 400% zoom, text spacing and touch targets in browser and installed modes (1.3.4, 1.4.10, 1.4.12, 2.5.8).
+
+- [ ] S4 — On EdgeHTML 14.14393 check startup, regional clocks, timer, saved settings after reopening, both languages, narrow layout and tab focus. Compare the active period with a modern device at the same instant.

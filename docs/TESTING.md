@@ -72,3 +72,21 @@ All accessed 26 December 2026.
 - MDN, [Making PWAs installable](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), manifest and hosting requirements.
 - Apple, [Turn a website into an app in Safari on iPhone](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/27/ios/27), Home Screen steps.
 - Google Chrome Help, [Use web apps](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en), Android installation.
+
+## S4 — 0.1.0-dev.8
+
+Run node tests/legacy.mjs to compare the three Portuguese clocks hourly
+through 2026 and 2027, then repeat the boundary suite without Intl.
+On 26 December 2026 all 52,560 comparisons and both sets of 788 edges passed.
+The fallback uses 01:00 UTC on the last Sundays of March and October.
+Source accessed 26 December 2026 — European Parliament and Council,
+[Directive 2000/84/EC](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0084),
+Articles 2 and 3. The static fallback links to ERSE,
+[Mapa dos períodos horários](https://www.erse.pt/simuladores/mapa-dos-periodos-horarios/),
+tariff selector, accessed 26 December 2026.
+
+Chromium 131, Europe/Lisbon, 26 December 2026 at 14:00 UTC, 320 CSS pixels.
+Both paths passed 24 combinations each across all languages, regions,
+tariffs and cycles. Repeat with Intl, Object.fromEntries and Array.prototype.at
+disabled before navigation. Check saved region and hidden timer on reload.
+The modern view also reloaded offline. This simulation does not verify EdgeHTML.

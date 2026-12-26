@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 0.1.0-dev.8 — 26 December 2026
+
+- Added a simpler browser view with the same tariff calculations, saved settings and regional schedules.
+- Added Portuguese clock fallbacks and an ERSE link if the app cannot start.
+
 ### 0.1.0-dev.7 — 26 December 2026
 
 - Display WattNow in English and É Vazio? in Portuguese. Suggest localised names for new Home Screen installations.

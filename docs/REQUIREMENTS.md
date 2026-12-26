@@ -34,6 +34,8 @@ These FURPS+ requirements describe expected behaviour. “Must” marks a requir
 
 ## S — Supportability
 
+- **S4** Detect capabilities at startup. Target EdgeHTML 14 for online tariff calculations, language and cycle selection, countdown and readable traffic-light rows. Preserve modern installation and offline support. Provide an ERSE link if startup fails.
+
 - **S1** Support multiple browsers. Record the browser and device combinations tested for each release. Target current Safari on iOS, Chrome on Android and desktop Chrome, Edge, Safari and Firefox.
 - **S2** Write all project documentation in British English. Follow FURPS+ throughout the documentation and refer to these identifiers when describing requirements. Use Mermaid or PlantUML for all diagrams embedded in or linked from Markdown.
 - **S3** Make every fact or data item taken from an external website traceable to its source. Cite the publisher, page title, URL, access date and relevant section or table alongside the claim or via a source identifier. Link each sourced schedule to its evidence and record its applicable dates where available.

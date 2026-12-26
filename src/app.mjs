@@ -1,9 +1,11 @@
-import {validate,scenarios,forecast} from './time.mjs'
+import {local,validate,scenarios,forecast} from './time.mjs'
 import {labels} from './labels.mjs'
 
 const $=id=>document.getElementById(id)
 const keys=['region','tariff','cycle','meter','lang']
-const read=()=>Object.fromEntries(keys.map(k=>[k,$(k).value]))
+const read=()=>keys.reduce((o,k)=>{o[k]=$(k).value;return o},{})
+const basic=document.documentElement.className==='basic'
+const array=list=>Array.prototype.slice.call(list)
 const t=k=>labels[k][$('lang').value==='pt-PT'?0:1]
 const tabs=[$('homeTab'),$('infoTab')]
 function selectTab(active){
@@ -16,7 +18,7 @@ function selectTab(active){
   active.focus()
   if(active===tabs[0] && data) draw()
 }
-for(const [index,tab] of tabs.entries()){
+tabs.forEach((tab,index)=>{
   tab.onclick=()=>selectTab(tab)
   tab.onkeydown=event=>{
     const target={Home:0,End:1,ArrowLeft:1-index,ArrowRight:1-index}[event.key]
@@ -24,18 +26,18 @@ for(const [index,tab] of tabs.entries()){
     event.preventDefault()
     selectTab(tabs[target])
   }
-}
+})
 const prefs='evazio.v1'
 $('lang').value=document.documentElement.lang
 let explicitLanguage=false, hidden=false, data, ready=false, refresh=0, zone, timers=[]
 try {
   const saved=JSON.parse(localStorage.getItem(prefs)||'{}')
-  for(const key of keys) if([...$(key).options].some(o=>o.value===saved[key])) $(key).value=saved[key]
+  for(const key of keys) if(array($(key).options).some(o=>o.value===saved[key])) $(key).value=saved[key]
   explicitLanguage=!!saved.lang
   hidden=saved.hidden===true
 } catch { $('storage').hidden=false }
 function save(){
-  try {localStorage.setItem(prefs,JSON.stringify({...read(),lang:explicitLanguage?$('lang').value:undefined,hidden}))}
+  try {localStorage.setItem(prefs,JSON.stringify(Object.assign(read(),{lang:explicitLanguage?$('lang').value:undefined,hidden})))}
   catch { $('storage').hidden=false }
 }
 
@@ -45,17 +47,17 @@ function network(){
 function translate(){
   document.title=t('brand')
   document.documentElement.lang=$('lang').value
-  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
+  array(document.querySelectorAll('[data-t]')).forEach(el=>el.textContent=t(el.dataset.t))
   network()
 }
 function node(parent,tag,cls='',value=''){
   const el=document.createElement(tag)
   el.className=cls
   el.textContent=value
-  parent.append(el)
+  parent.appendChild(el)
   return el
 }
-const pad=x=>String(x).padStart(2,'0')
+const pad=x=>(x<10?'0':'')+x
 function tick(now){
   for(const {end,out,btn} of timers){
     const sec=Math.max(0,Math.ceil((end-now)/1000))
@@ -68,30 +70,40 @@ function tick(now){
 function draw(now=Date.now()){
   timers=[]
   const results=$('results')
-  const opened=[...results.querySelectorAll('details')].map(e=>e.open)
+  const opened=array(results.querySelectorAll('details')).map(e=>e.open)
   const focus=results.contains(document.activeElement)?document.activeElement.id:null
-  results.replaceChildren()
+  results.textContent=''
   $('error').textContent=''
   $('retry').hidden=true
   try {
     if(!data)throw Error('Missing schedules')
     const opts=read()
-    zone=Intl.DateTimeFormat().resolvedOptions().timeZone
+    zone=''
+    try {zone=Intl.DateTimeFormat().resolvedOptions().timeZone || ''} catch {}
     const supply=data.schedules.find(s=>s.region===opts.region).timeZone
-    const format=options=>new Intl.DateTimeFormat(opts.lang,{hour:'2-digit',minute:'2-digit',...options})
-    const date=format({weekday:'short',day:'numeric',month:'short',timeZoneName:'short'})
-    const time=format({})
-    const stamp=ms=>date.format(ms)
-    const clockAt=timeZone=>new Intl.DateTimeFormat(opts.lang,{timeZone,hour:'2-digit',minute:'2-digit'}).format(now)
+    const format=options=>new Intl.DateTimeFormat(opts.lang,Object.assign({hour:'2-digit',minute:'2-digit'},options))
+    const localTime=ms=>{
+      const d=new Date(ms)
+      return pad(d.getHours())+':'+pad(d.getMinutes())
+    }
+    const time=basic?{format:localTime}:format({})
+    const date=basic?null:format({weekday:'short',day:'numeric',month:'short',timeZoneName:'short'})
+    const stamp=ms=>{
+      if(date)return date.format(ms)
+      const d=new Date(ms), minutes=-d.getTimezoneOffset()
+      return pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+localTime(ms)+' UTC'+
+        (minutes<0?'-':'+')+pad(Math.floor(Math.abs(minutes)/60))+':'+pad(Math.abs(minutes)%60)
+    }
+    const clockAt=timeZone=>timeZone===supply?local(now,supply).clock:localTime(now)
     $('regionZone').textContent=clockAt(supply)+' · '+supply
-    $('zone').textContent=zone===supply?'':t('local')+' '+clockAt(zone)+' · '+zone
+    $('zone').textContent=zone===supply?'':t('local')+' '+clockAt(zone)+(zone?' · '+zone:'')
     if(new Date(now).toISOString().slice(0,10)>data.reviewBy) $('zone').textContent+=' · '+t('review')
     const modes=scenarios(data,opts.region,now,opts.meter)
     $('change').hidden=modes[0]==='auto'
     refresh=now+60000-now%60000
     const announcements=[]
     modes.forEach((meter,index)=>{
-      const {spans,nextOff}=forecast(data,{...opts,meter},now)
+      const {spans,nextOff}=forecast(data,Object.assign({},opts,{meter}),now)
       const current=spans[0]
       const name=meter==='auto'?'':t(meter)+' · '
       const hero=node(results,'section','hero '+current.band)
@@ -117,12 +129,12 @@ function draw(now=Date.now()){
       const line=node(panel,'div','line')
       node(line,'h3','',name+t('day'))
       const legend=node(line,'div','key')
-      for(const band of new Set(spans.map(s=>s.band))){
+      for(const band of spans.map(s=>s.band).filter((b,i,a)=>a.indexOf(b)===i)){
         node(legend,'i',band)
         node(legend,'span','',t(band))
       }
       const horizon=now+86400000
-      const end=Math.min(horizon,spans.at(-1).end||horizon)
+      const end=Math.min(horizon,spans[spans.length-1].end||horizon)
       const graph=node(panel,'div')
       graph.setAttribute('aria-hidden','true')
       const strip=node(graph,'div','strip')
@@ -130,9 +142,9 @@ function draw(now=Date.now()){
       const axis=node(graph,'div','axis')
       for(let i=0;i<=4;i++) node(axis,'span','',time.format(now+(end-now)*i/4))
       if(end<horizon) node(panel,'p','',t('limited')+' · '+stamp(end))
-      const list=node(panel,'details')
+      const list=node(panel,basic?'div':'details')
       list.open=!!opened[index]
-      node(list,'summary','',t('list')).id='periods'+index
+      node(list,basic?'h3':'summary','',t('list')).id='periods'+index
       spans.forEach((s,i)=>{
         const row=node(list,'div','row '+s.band)
         node(row,'strong','',t(s.band))
@@ -142,9 +154,9 @@ function draw(now=Date.now()){
     tick(now)
     const message=announcements.join('. ')
     if($('status').textContent!==message) $('status').textContent=message
-    if(focus) $(focus)?.focus({preventScroll:true})
+    if(focus && $(focus)) $(focus).focus({preventScroll:true})
   }catch{
-    results.replaceChildren()
+    results.textContent=''
     $('status').textContent=''
     $('error').textContent=t('error')
     $('retry').hidden=false
@@ -152,16 +164,18 @@ function draw(now=Date.now()){
   }
 }
 for(const key of keys) $(key).onchange=()=>{if(key==='lang')explicitLanguage=true;save();translate();draw()}
+if(basic || !document.querySelector('dialog').showModal){
+  $('install').hidden=true
+  document.querySelector('dialog').hidden=true
+}
 $('install').onclick=()=>document.querySelector('dialog').showModal()
 $('retry').onclick=()=>location.reload()
 translate()
-async function start(){
+function start(payload){
   try {
-    const response=await fetch('./data/PT/schedules.json')
-    if(!response.ok) throw Error()
-    data=await response.json()
+    data=JSON.parse(payload)
     validate(data)
-    for(const src of Object.values(data.sources)){
+    for(const src of Object.keys(data.sources).map(id=>data.sources[id])){
       const a=node(node($('sources'),'li'),'a','',src.title)
       if(src.url.startsWith('https://www.erse.pt/')) a.href=src.url
       a.lang='pt'
@@ -178,8 +192,15 @@ async function start(){
   for(const event of ['pageshow','online','offline']) window.addEventListener(event,()=>{network();draw()})
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()})
 }
-start()
-if('serviceWorker' in navigator){
+const request=new XMLHttpRequest()
+request.open('GET','./data/PT/schedules.json',true)
+request.timeout=20000
+request.onloadend=()=>{
+  start(request.status===200?request.responseText:'')
+  $('compat').hidden=true
+}
+request.send()
+if(!basic && 'serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
     .then(()=>navigator.serviceWorker.ready).then(()=>{ready=true;network()})
     .catch(()=>{network()})

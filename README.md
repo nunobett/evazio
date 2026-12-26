@@ -15,7 +15,7 @@ Open **More information** for the schedule data, ERSE references and recent chan
 ## Run locally
 
 From the repository root run `python3 -m http.server 8080 --bind 127.0.0.1`
-and visit http://localhost:8080/. No build step or runtime dependencies are required.
+and visit http://localhost:8080/. No build step or runtime dependencies are required to serve a checkout.
 Opening index.html directly from disk will not load the modules and data.
 
 ## Publish on GitHub Pages
@@ -60,3 +60,25 @@ See the [licence guide](LICENSE.md) for the scope of each licence.
 
 The Creative Commons licence excludes the project name, logo and branding.
 Third-party materials remain subject to their own terms.
+
+## Older browsers
+
+The same URL selects a simpler view when modern features are missing.
+It shows the tariff, countdown and expanded period list. The timestamps
+include the device UTC offset. Check the device clock and time zone first.
+Use a current browser for installation and offline access. EdgeHTML 14
+is a compatibility target awaiting device verification.
+
+## Updating the classic script
+
+Edit the modules in src. Never edit src/legacy.js by hand. From the project
+root install the development tools and rebuild before committing module changes.
+
+```sh
+npm install --no-save --package-lock=false typescript@5.8.3 acorn@8.14.1
+node build-legacy.cjs
+node build-legacy.cjs --check
+for test in tests/*.mjs; do node "$test" || exit 1; done
+```
+
+Commit the generated file with its sources and follow the version checklist.
