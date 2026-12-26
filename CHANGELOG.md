@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 0.1.0-dev.5 — 26 December 2026
+
+- Matched Fora de vazio to Ponta in red across the card, timeline, legend and list.
+- Adopted ERSE English labels. The underlying schedules remain unchanged.
+
 ### 0.1.0-dev.4 — 26 December 2026
 
 - Applied tariff colours to entire period rows while retaining text labels.

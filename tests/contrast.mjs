@@ -17,10 +17,14 @@ function check(name,a,b,min){
 }
 const ink=css.match(/\.row\{background:var\(--tone\);color:(#\w+)/)[1]
 const bands=new Set()
-for(const [,selectors,bar,tone] of css.matchAll(/([.\w,]+)\{--bar:(#\w+);--tone:(#\w+)/g)){
+for(const [,selectors,tone] of css.matchAll(/([.\w,]+)\{--tone:(#\w+)/g)){
   for(const band of selectors.split(',')) bands.add(band)
   check(selectors+' text',ink,tone,4.5)
-  check(selectors+' timeline',bar,'#ffffff',3)
+  check(selectors+' against separator',tone,'#10352e',3)
 }
 assert.deepEqual(bands,new Set(['.vazio','.fora_de_vazio','.cheias','.ponta']))
+assert.ok(css.includes('.fora_de_vazio,.ponta{--tone:#ffb5bc}'))
+assert.ok(css.includes('.strip span,.key i{background:var(--tone)}'))
+assert.ok(css.includes('.strip,.key i{outline:2px solid #10352e}'))
+check('Timeline outline','#10352e','#ffffff',3)
 check('Select border',css.match(/select\{border-color:(#\w+)/)[1],css.match(/:root\{.*background:(#\w+)/)[1],3)

@@ -9,6 +9,10 @@ service worker simulation checked 13 assets, manifest sizes and cache isolation.
 A separate mock DOM smoke check exercised 24 combinations and the comparison view.
 These checks do not establish browser compatibility or accessibility conformance.
 
+## Palette checks — 0.1.0-dev.5
+
+The timeline now shares the row colours. Test contrast against dark separators and the outline against white. Check that both Peak classes share one colour.
+
 ## Accessibility checks — 0.1.0-dev.4
 
 Run `node tests/contrast.mjs` to check the declared solid colours against
