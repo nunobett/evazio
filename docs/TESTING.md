@@ -35,7 +35,7 @@ source-level checks only. See [remaining tests](management/TASKS.md).
 Run `node tests/names.mjs` to check the metadata selection and shared identity.
 Verify new installations on iOS Safari and Android Chrome with English and
 Portuguese preferences. Check the proposed name and installed label separately.
-On an English device select Portuguese, open Add to Home Screen and expect É Vazio?. Repeat after reloading and reverse the languages for WattNow. Switch the interface language and verify the title, header, tab group and footer.
+On an English device select Portuguese, open Add to Home Screen and expect É Vazio?. Check for exactly one automatic reload, retained tariff and tab, and focus on the language selector. Reverse the languages for WattNow. Check that offline and standalone modes change in place. Switch the interface language and verify the title, header, tab group and footer.
 Reference — MDN, [Localize an app manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/How_to/Localize_an_app_manifest), localisable members and language fallback, accessed 26 December 2026.
 
 ## Release matrix — pending

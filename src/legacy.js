@@ -142,6 +142,7 @@
         home: ['Tarifa', 'Tariff'], info: ['Mais informações', 'More information'],
         changes: ['Novidades', 'What’s new'], history: ['Histórico completo (em inglês)', 'Full changelog'],
         brand: ['É Vazio?', 'WattNow'],
+        update13: ['No Safari do iPhone e iPad, mudar o idioma recarrega a página para atualizar o nome de instalação.', 'In Safari on iPhone and iPad, switching languages reloads the page to refresh the installation name.'],
         update12: ['O nome sugerido na instalação acompanha o idioma selecionado.', 'The suggested installation name now follows your selected language.'],
         update9: ['A barra mostra as mudanças de período e o cartão indica quando termina o próximo vazio.', 'The chart marks tariff changes and the card shows when the next off-peak window ends.'],
         update8: ['Compatibilidade alargada com navegadores antigos.', 'Added a simpler view for older browsers.'],
@@ -229,6 +230,7 @@
     function save() {
         try {
             localStorage.setItem(prefs, JSON.stringify(Object.assign(read(), { lang: explicitLanguage ? $('lang').value : undefined, hidden: hidden })));
+            return true;
         }
         catch (_a) {
             $('storage').hidden = false;
@@ -408,9 +410,25 @@
             refresh = now + 60000;
         }
     }
+    // Safari can retain the installation title it saw when the document loaded.
+    var returnTab = 'evazio.languageReturn';
     var _loop_2 = function (key) {
-        $(key).onchange = function () { if (key === 'lang')
-            explicitLanguage = true; save(); translate(); draw(); };
+        $(key).onchange = function () {
+            var changed = key === 'lang' && $('lang').value !== document.documentElement.lang;
+            if (key === 'lang')
+                explicitLanguage = true;
+            var saved = save();
+            if (changed && saved && navigator.standalone === false && navigator.onLine) {
+                try {
+                    sessionStorage.setItem(returnTab, $('info').hidden ? 'home' : 'info');
+                    location.reload();
+                    return;
+                }
+                catch ( /* Keep the current page usable when session storage is blocked. */_a) { /* Keep the current page usable when session storage is blocked. */ }
+            }
+            translate();
+            draw();
+        };
     };
     for (var _b = 0, keys_2 = keys; _b < keys_2.length; _b++) {
         var key = keys_2[_b];
@@ -423,6 +441,16 @@
     $('install').onclick = function () { return document.querySelector('dialog').showModal(); };
     $('retry').onclick = function () { return location.reload(); };
     translate();
+    try {
+        var previous = sessionStorage.getItem(returnTab);
+        if (previous) {
+            sessionStorage.removeItem(returnTab);
+            if (previous === 'info')
+                selectTab(tabs[1]);
+            $('lang').focus();
+        }
+    }
+    catch ( /* No tab to restore. */_c) { /* No tab to restore. */ }
     function start(payload) {
         try {
             data = JSON.parse(payload);

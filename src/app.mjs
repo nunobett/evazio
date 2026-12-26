@@ -37,7 +37,7 @@ try {
   hidden=saved.hidden===true
 } catch { $('storage').hidden=false }
 function save(){
-  try {localStorage.setItem(prefs,JSON.stringify(Object.assign(read(),{lang:explicitLanguage?$('lang').value:undefined,hidden})))}
+  try {localStorage.setItem(prefs,JSON.stringify(Object.assign(read(),{lang:explicitLanguage?$('lang').value:undefined,hidden})));return true}
   catch { $('storage').hidden=false }
 }
 
@@ -197,7 +197,22 @@ function draw(now=Date.now()){
     refresh=now+60000
   }
 }
-for(const key of keys) $(key).onchange=()=>{if(key==='lang')explicitLanguage=true;save();translate();draw()}
+// Safari can retain the installation title it saw when the document loaded.
+const returnTab='evazio.languageReturn'
+for(const key of keys) $(key).onchange=()=>{
+  const changed=key==='lang' && $('lang').value!==document.documentElement.lang
+  if(key==='lang')explicitLanguage=true
+  const saved=save()
+  if(changed && saved && navigator.standalone===false && navigator.onLine){
+    try{
+      sessionStorage.setItem(returnTab,$('info').hidden?'home':'info')
+      location.reload()
+      return
+    }catch{ /* Keep the current page usable when session storage is blocked. */ }
+  }
+  translate()
+  draw()
+}
 if(basic || !document.querySelector('dialog').showModal){
   $('install').hidden=true
   document.querySelector('dialog').hidden=true
@@ -205,6 +220,14 @@ if(basic || !document.querySelector('dialog').showModal){
 $('install').onclick=()=>document.querySelector('dialog').showModal()
 $('retry').onclick=()=>location.reload()
 translate()
+try{
+  const previous=sessionStorage.getItem(returnTab)
+  if(previous){
+    sessionStorage.removeItem(returnTab)
+    if(previous==='info')selectTab(tabs[1])
+    $('lang').focus()
+  }
+}catch{ /* No tab to restore. */ }
 function start(payload){
   try {
     data=JSON.parse(payload)

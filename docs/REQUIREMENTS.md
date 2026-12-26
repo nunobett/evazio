@@ -9,7 +9,7 @@ These FURPS+ requirements describe expected behaviour. “Must” marks a requir
 - **F3** Remember both selections across visits in the same browser. Let users change either selection and apply the new combination immediately.
 - **F4** Support at least Portuguese (Portugal) and British English. Detect the browser’s preferred languages, current time and time zone. Use the best supported language and format dates and times according to browser preferences.
 
-- **F5** Display WattNow in English and É Vazio? in Portuguese, including the browser title and accessible navigation name. Suggest the Home Screen name in the displayed language, including after a manual switch or a reload with saved preferences.
+- **F5** Display WattNow in English and É Vazio? in Portuguese, including the browser title and accessible navigation name. Suggest the Home Screen name in the displayed language, including after a manual switch or a reload with saved preferences. Refresh the document once on a language change in online iOS Safari when preferences and tab state can be saved.
 
 ## U — Usability
 

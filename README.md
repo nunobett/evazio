@@ -31,7 +31,7 @@ Opening index.html directly from disk will not load the modules and data.
 
 ## Installation names
 
-The interface follows the selected language. New installations suggest the name in the selected language. A saved choice takes priority over browser preferences. The launcher may retain an existing name. Both names share one application ID and the same schedules.
+The interface follows the selected language. New installations suggest the name in the selected language. A saved choice takes priority over browser preferences. In iPhone and iPad Safari, changing language online reloads the page once when storage is available. The launcher may retain an existing name. Both names share one application ID and the same schedules.
 
 ## Install optionally
 
