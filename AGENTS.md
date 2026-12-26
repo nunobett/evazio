@@ -21,3 +21,13 @@ Read the relevant files before making changes. Keep each fact in its
 primary file and link to it where useful. Distinguish proposals from
 decisions and planned work from completed work. Before finishing, check
 that the affected files agree with the instruction and the actual project state.
+
+## Documentation standards
+
+Follow [S2 and S3](CONSTRAINTS.md) for every change.
+Write in British English, organise requirements by FURPS+ and use their
+identifiers in related documentation. Use Mermaid or PlantUML for diagrams.
+Record web sources when gathering information so individual claims and
+schedule entries can be traced back to their evidence.
+
+Check [STATUS.md](STATUS.md) for the authorised scope before starting work.
