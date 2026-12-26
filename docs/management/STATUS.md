@@ -16,4 +16,6 @@ The More information tab now holds schedule references and recent changes (U4).
 
 Both browser paths passed Chromium checks. EdgeHTML 14 device validation is outstanding.
 
-F5 and U6 implemented. The chart and list share the same forecast boundaries. See [selector regression checks](../TESTING.md).
+F6 and U6 implemented. The chart and list share the same forecast boundaries. See [selector regression checks](../TESTING.md).
+
+F5 — Dual-name metadata shipped in the development build. Spotlight indexing remains unverified.

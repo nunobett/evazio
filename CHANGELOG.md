@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 0.1.0-dev.10 — 26 December 2026
+
+- Include both names in each manifest’s full name and description. Keep the localised short name and Apple title.
+
 ### 0.1.0-dev.9 — 26 December 2026
 
 - Show the end of the next off-peak window when known.

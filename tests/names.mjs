@@ -16,7 +16,13 @@ for(const [languages,expected] of [
   const app=JSON.parse(readFileSync(link.href))
   assert.equal(link.rel,'manifest')
   assert.equal(document.documentElement.lang,app.lang)
-  for(const name of [document.title,meta.content,app.name,app.short_name,labels.brand[app.lang==='pt-PT'?0:1]])assert.equal(name,expected)
+  for(const name of [document.title,meta.content,app.short_name,labels.brand[app.lang==='pt-PT'?0:1]])assert.equal(name,expected)
+  const full={pt:'É Vazio? – WattNow',en:'WattNow – É Vazio?'}
+  assert.equal(app.name,full[app.lang.slice(0,2)])
+  assert.deepEqual(app.name_localized,full)
+  assert.deepEqual(app.short_name_localized,{pt:'É Vazio?',en:'WattNow'})
+  for(const term of labels.brand)assert.ok(app.description.includes(term))
+  assert.equal(app.id,'./')
   for(const key of ['id','start_url','scope','icons'])assert.deepEqual(app[key],base[key])
 }
 console.log('Installation name and shared identity checks passed')

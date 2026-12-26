@@ -1,5 +1,5 @@
 {
-  "name": "WattNow",
+  "name": "WattNow – É Vazio?",
   "short_name": "WattNow",
   "id": "./",
   "scope": "./",
@@ -21,11 +21,12 @@
   ],
   "lang": "en-GB",
   "name_localized": {
-    "en": "WattNow",
-    "pt": "É Vazio?"
+    "pt": "É Vazio? – WattNow",
+    "en": "WattNow – É Vazio?"
   },
   "short_name_localized": {
     "en": "WattNow",
     "pt": "É Vazio?"
-  }
+  },
+  "description": "WattNow / É Vazio? – Electricity tariff schedules in Portugal."
 }

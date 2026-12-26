@@ -33,6 +33,8 @@ Opening index.html directly from disk will not load the modules and data.
 
 The interface follows the selected language. New installations use the first supported browser language, with English as the fallback. The launcher may retain an existing name. Both names share one application ID and the same schedules.
 
+The full installation name includes both brands, with the local name first. The short name and Apple title remain localised. Searching by the other name in iOS Spotlight is experimental.
+
 ## Install optionally
 
 - iPhone or iPad in Safari — Share → Add to Home Screen. Enable Open as Web App if offered.
